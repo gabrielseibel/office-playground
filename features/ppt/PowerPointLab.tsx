@@ -277,7 +277,7 @@ export function PowerPointLab() {
         >
           <Link
             href="/#aplicativos"
-            className="inline-flex items-center gap-1 text-sm text-muted-foreground transition hover:text-foreground"
+            className="mx-auto flex min-h-8 w-fit items-center gap-1 rounded-md px-1.5 text-sm text-muted-foreground transition hover:text-foreground"
           >
             <ChevronLeft className="h-4 w-4" /> voltar
           </Link>
@@ -538,11 +538,16 @@ export function PowerPointLab() {
                     key={i}
                     onClick={() => setCurrent(i)}
                     aria-label={`Ir para slide ${i + 1}`}
-                    className={cn(
-                      "h-2.5 rounded-full transition",
-                      i === current ? "w-8 bg-orange-500" : "w-2.5 bg-orange-300/50 hover:bg-orange-300"
-                    )}
-                  />
+                    aria-current={i === current ? "true" : undefined}
+                    className="group grid h-6 place-items-center px-0.5"
+                  >
+                    <span
+                      className={cn(
+                        "h-2.5 rounded-full transition-all",
+                        i === current ? "w-8 bg-orange-500" : "w-2.5 bg-orange-300/50 group-hover:bg-orange-300"
+                      )}
+                    />
+                  </button>
                 ))}
               </div>
 

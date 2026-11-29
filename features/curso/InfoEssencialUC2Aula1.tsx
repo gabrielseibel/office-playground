@@ -569,7 +569,7 @@ export function InfoEssencialUC2Aula1() {
 
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-          <Link href="/informatica-essencial-uc2" className="inline-flex items-center gap-1 text-sm text-muted-foreground transition hover:text-foreground">
+          <Link href="/informatica-essencial-uc2" className="-mx-1.5 inline-flex min-h-8 items-center gap-1 rounded-md px-1.5 text-sm text-muted-foreground transition hover:text-foreground">
             <ChevronLeft className="h-4 w-4" /> voltar
           </Link>
           <div className="mt-3">
@@ -609,7 +609,7 @@ export function InfoEssencialUC2Aula1() {
           })}
         </div>
 
-        <div ref={painelRef} className={cn("mt-6", telaCheia && "overflow-y-auto bg-background p-6 md:p-10")}>
+        <div ref={painelRef} className={cn(telaCheia ? "overflow-y-auto bg-background p-6 md:p-10" : "mt-6")}>
           <Painel className={cn(telaCheia && "min-h-full")}>
             <div className="mb-5 flex items-center justify-between gap-3">
               <h2 className="text-xl font-bold md:text-2xl">

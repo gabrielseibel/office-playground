@@ -73,7 +73,7 @@ export function GuiaCurso({ uc }: { uc: "uc2" | "uc3" }) {
       <div className="absolute inset-0 -z-10 bg-grid opacity-30" />
       <div className="mx-auto max-w-5xl px-4 md:px-6">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-          <Link href="/#inicio" className="inline-flex items-center gap-1 text-sm text-muted-foreground transition hover:text-foreground">
+          <Link href="/#inicio" className="-mx-1.5 inline-flex min-h-8 items-center gap-1 rounded-md px-1.5 text-sm text-muted-foreground transition hover:text-foreground">
             <ChevronLeft className="h-4 w-4" /> voltar
           </Link>
           <div className="mt-3">

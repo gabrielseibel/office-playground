@@ -517,7 +517,7 @@ export function Arcade() {
           <div className="flex items-center justify-center gap-3">
             <Link
               href="/#aplicativos"
-              className="inline-flex items-center gap-1 text-sm text-muted-foreground transition hover:text-foreground"
+              className="-mx-1.5 inline-flex min-h-8 items-center gap-1 rounded-md px-1.5 text-sm text-muted-foreground transition hover:text-foreground"
             >
               <ChevronLeft className="h-4 w-4" /> voltar
             </Link>

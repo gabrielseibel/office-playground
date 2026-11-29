@@ -895,7 +895,7 @@ export function OficinaDeCabos() {
   const [fs, setFs] = React.useState(false);
   return (
     <div className={cn(fs ? "fixed inset-0 z-50 overflow-auto bg-white p-4 dark:bg-slate-950" : "mx-auto max-w-7xl px-4 pb-8 pt-24")}>
-      <Link href="/informatica-essencial-uc3" className="mb-4 inline-flex items-center gap-1 text-sm font-bold text-blue-700 hover:underline dark:text-blue-300"><ChevronLeft className="h-4 w-4" />Voltar para UC3</Link>
+      <Link href="/informatica-essencial-uc3" className="mb-4 inline-flex min-h-8 items-center gap-1 text-sm font-bold text-blue-700 hover:underline dark:text-blue-300"><ChevronLeft className="h-4 w-4" />Voltar para UC3</Link>
       <header className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <span className="inline-flex items-center gap-1 rounded-full bg-blue-100 px-3 py-1 text-xs font-extrabold text-blue-800 dark:bg-blue-900/40 dark:text-blue-200"><Cable className="h-3.5 w-3.5" />Informática Essencial · UC3 · Aula 3</span>

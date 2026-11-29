@@ -113,7 +113,7 @@ export function TrilhaPage() {
         >
           <Link
             href="/#inicio"
-            className="inline-flex items-center gap-1 text-sm text-muted-foreground transition hover:text-foreground"
+            className="mx-auto flex min-h-8 w-fit items-center gap-1 rounded-md px-1.5 text-sm text-muted-foreground transition hover:text-foreground"
           >
             <ChevronLeft className="h-4 w-4" /> voltar
           </Link>
@@ -305,7 +305,7 @@ export function TrilhaPage() {
                           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                             <Link
                               href={meta.labPath}
-                              className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground"
+                              className="inline-flex min-h-8 items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground"
                             >
                               Praticar no Laboratório <ArrowRight className="h-3 w-3" />
                             </Link>

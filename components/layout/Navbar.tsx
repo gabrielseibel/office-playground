@@ -23,6 +23,7 @@ import {
   Compass,
   Cpu,
   Network,
+  ChevronDown,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTheme } from "./ThemeProvider";
@@ -34,6 +35,8 @@ const items: {
   icon: React.ComponentType<{ className?: string }>;
   eyebrow?: string;
   short?: string;
+  /** Fica no menu "Mais" no desktop, para a barra caber em telas de notebook. */
+  more?: boolean;
 }[] = [
   { label: "Início", href: "/#inicio", icon: Home },
   { label: "Trilha", href: "/trilha", icon: Compass },
@@ -41,9 +44,9 @@ const items: {
   { label: "Excel", href: "/excel", icon: FileSpreadsheet },
   { label: "PowerPoint", href: "/powerpoint", icon: Presentation },
   { label: "Arcade", href: "/jogos", icon: Gamepad2 },
-  { label: "Conquistas", href: "/conquistas", icon: Trophy },
-  { label: "Sala de Aula", href: "/sala-de-aula", icon: GraduationCap },
-  { label: "Desafio Mestre", href: "/desafio-mestre", icon: Crown },
+  { label: "Conquistas", href: "/conquistas", icon: Trophy, more: true },
+  { label: "Sala de Aula", href: "/sala-de-aula", icon: GraduationCap, more: true },
+  { label: "Desafio Mestre", href: "/desafio-mestre", icon: Crown, more: true },
   {
     label: "Informática Essencial UC2",
     eyebrow: "Informática Essencial",
@@ -58,13 +61,20 @@ const items: {
     href: "/informatica-essencial-uc3",
     icon: Network,
   },
-  { label: "Dicas", href: "/#dicas", icon: Lightbulb },
-  { label: "Sobre", href: "/#sobre", icon: Info },
+  { label: "Dicas", href: "/#dicas", icon: Lightbulb, more: true },
+  { label: "Sobre", href: "/#sobre", icon: Info, more: true },
 ];
+
+const isActive = (pathname: string, href: string) =>
+  pathname === href ||
+  (!href.startsWith("/#") && href !== "/" && pathname.startsWith(href));
 
 export function Navbar() {
   const { dark, toggle } = useTheme();
   const [open, setOpen] = React.useState(false);
+  const [moreOpen, setMoreOpen] = React.useState(false);
+  const moreRef = React.useRef<HTMLLIElement>(null);
+  const headerRef = React.useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = React.useState(false);
   const pathname = usePathname();
 
@@ -77,10 +87,38 @@ export function Navbar() {
 
   React.useEffect(() => {
     setOpen(false);
+    setMoreOpen(false);
   }, [pathname]);
+
+  // Fecha os menus com Esc ou com um toque/clique fora deles.
+  React.useEffect(() => {
+    if (!open && !moreOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        setMoreOpen(false);
+      }
+    };
+    const onDown = (e: PointerEvent) => {
+      const t = e.target as Node;
+      if (moreRef.current && !moreRef.current.contains(t)) setMoreOpen(false);
+      if (headerRef.current && !headerRef.current.contains(t)) setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onDown);
+    };
+  }, [open, moreOpen]);
+
+  const main = items.filter((i) => !i.more);
+  const more = items.filter((i) => i.more);
+  const moreActive = more.some((i) => isActive(pathname, i.href));
 
   return (
     <header
+      ref={headerRef}
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
         scrolled ? "py-2" : "py-4"
@@ -112,27 +150,22 @@ export function Navbar() {
             </span>
           </Link>
 
-          <ul className="hidden items-center gap-1 xl:flex">
-            {items.map((item) => {
-              const active =
-                pathname === item.href ||
-                (item.href !== "/" &&
-                  pathname.startsWith(item.href.split("#")[0]) &&
-                  item.href !== "/#dicas" &&
-                  item.href !== "/#sobre" &&
-                  item.href !== "/#inicio");
+          <ul className="hidden items-center gap-0.5 xl:flex">
+            {main.map((item) => {
+              const active = isActive(pathname, item.href);
               return (
                 <li key={item.label}>
                   <Link
                     href={item.href}
+                    aria-current={active ? "page" : undefined}
                     className={cn(
-                      "inline-flex h-9 items-center rounded-lg px-3 text-sm font-medium text-foreground/70 transition-colors hover:bg-white/40 hover:text-foreground dark:hover:bg-white/5",
+                      "inline-flex h-9 items-center whitespace-nowrap rounded-lg px-3 text-sm font-medium text-foreground/70 transition-colors hover:bg-white/40 hover:text-foreground dark:hover:bg-white/5",
                       active &&
                         "bg-blue-600/10 text-blue-700 dark:bg-blue-400/15 dark:text-blue-300"
                     )}
                   >
                     {item.eyebrow ? (
-                      <span className="flex flex-col whitespace-nowrap leading-none">
+                      <span className="flex flex-col leading-none">
                         <span className="text-[9px] font-medium opacity-70">
                           {item.eyebrow}
                         </span>
@@ -145,6 +178,56 @@ export function Navbar() {
                 </li>
               );
             })}
+            <li ref={moreRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setMoreOpen((o) => !o)}
+                aria-expanded={moreOpen}
+                aria-haspopup="true"
+                className={cn(
+                  "inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-lg px-3 text-sm font-medium text-foreground/70 transition-colors hover:bg-white/40 hover:text-foreground dark:hover:bg-white/5",
+                  (moreActive || moreOpen) &&
+                    "bg-blue-600/10 text-blue-700 dark:bg-blue-400/15 dark:text-blue-300"
+                )}
+              >
+                Mais
+                <ChevronDown
+                  className={cn("h-3.5 w-3.5 transition-transform duration-200", moreOpen && "rotate-180")}
+                />
+              </button>
+              <AnimatePresence>
+                {moreOpen && (
+                  <motion.ul
+                    initial={{ opacity: 0, y: -6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                    className="glass-strong absolute right-0 top-full mt-2 w-52 rounded-xl border p-1.5 shadow-soft-lg"
+                  >
+                    {more.map((item) => {
+                      const Icon = item.icon;
+                      const active = isActive(pathname, item.href);
+                      return (
+                        <li key={item.label}>
+                          <Link
+                            href={item.href}
+                            onClick={() => setMoreOpen(false)}
+                            aria-current={active ? "page" : undefined}
+                            className={cn(
+                              "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-foreground/80 transition-colors hover:bg-white/50 hover:text-foreground dark:hover:bg-white/5",
+                              active && "text-blue-700 dark:text-blue-300"
+                            )}
+                          >
+                            <Icon className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                            {item.label}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </motion.ul>
+                )}
+              </AnimatePresence>
+            </li>
           </ul>
 
           <div className="flex items-center gap-2">
@@ -178,7 +261,7 @@ export function Navbar() {
             className="xl:hidden"
           >
             <div className="mx-auto mt-2 max-w-7xl px-4">
-              <div className="glass-strong rounded-2xl border p-3 shadow-soft-lg">
+              <div className="glass-strong max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-2xl border p-3 shadow-soft-lg">
                 <ul className="flex flex-col gap-1">
                   {items.map((item) => {
                     const Icon = item.icon;
@@ -186,7 +269,9 @@ export function Navbar() {
                       <li key={item.label}>
                         <Link
                           href={item.href}
-                          className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-foreground/80 hover:bg-white/40 dark:hover:bg-white/5"
+                          onClick={() => setOpen(false)}
+                          aria-current={isActive(pathname, item.href) ? "page" : undefined}
+                          className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-foreground/80 hover:bg-white/40 dark:hover:bg-white/5"
                         >
                           <Icon className="h-4 w-4 text-blue-600" />
                           {item.label}

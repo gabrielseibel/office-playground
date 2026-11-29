@@ -88,7 +88,7 @@ export function GamesHub() {
         >
           <Link
             href="/#aplicativos"
-            className="inline-flex items-center gap-1 text-sm text-muted-foreground transition hover:text-foreground"
+            className="mx-auto flex min-h-8 w-fit items-center gap-1 rounded-md px-1.5 text-sm text-muted-foreground transition hover:text-foreground"
           >
             <ChevronLeft className="h-4 w-4" /> voltar
           </Link>

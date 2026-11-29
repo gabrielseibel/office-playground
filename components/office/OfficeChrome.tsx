@@ -95,7 +95,7 @@ export function RibbonGroup({
   return (
     <div
       className={cn(
-        "flex h-full flex-col items-center justify-between gap-1.5 border-r border-black/[0.06] px-2 pb-1 last:border-r-0 dark:border-white/10",
+        "flex h-full shrink-0 flex-col items-center justify-between gap-1.5 border-r border-black/[0.06] px-2 pb-1 last:border-r-0 dark:border-white/10",
         className
       )}
     >

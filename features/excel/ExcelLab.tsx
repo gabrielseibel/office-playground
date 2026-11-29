@@ -229,7 +229,7 @@ export function ExcelLab() {
         >
           <Link
             href="/#aplicativos"
-            className="inline-flex items-center gap-1 text-sm text-muted-foreground transition hover:text-foreground"
+            className="mx-auto flex min-h-8 w-fit items-center gap-1 rounded-md px-1.5 text-sm text-muted-foreground transition hover:text-foreground"
           >
             <ChevronLeft className="h-4 w-4" /> voltar
           </Link>
@@ -437,7 +437,7 @@ export function ExcelLab() {
                 <select
                   value={filter ?? ""}
                   onChange={(e) => setFilter(e.target.value || null)}
-                  className="flex-1 rounded-md border border-transparent bg-transparent text-xs outline-none hover:bg-white/40 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-1 dark:hover:bg-white/5"
+                  className="h-8 flex-1 rounded-md border border-transparent bg-transparent text-xs outline-none hover:bg-white/40 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-1 dark:hover:bg-white/5"
                 >
                   <option value="">Mostrar todos</option>
                   {productNames.map((p) =>
@@ -544,7 +544,7 @@ function Chart({
   color: string;
 }) {
   const max = Math.max(...values, 1);
-  const total = values.reduce((a, b) => a + b, 0);
+  const pieTotal = values.reduce((a, b) => a + Math.max(0, b), 0);
   let acc = 0;
 
   return (
@@ -603,11 +603,21 @@ function Chart({
         <div className="flex h-full items-center justify-center gap-3">
           <svg viewBox="0 0 100 100" className="h-full">
             {(() => {
+              // Sem valores positivos não há fatia: desenha só o círculo vazio (antes saía NaN no path).
+              if (pieTotal <= 0) return <circle cx="50" cy="50" r="45" className="fill-foreground/10" />;
               const slices: { d: string; color: string }[] = [];
-              values.forEach((v, i) => {
-                const start = (acc / total) * 360;
+              values.forEach((raw, i) => {
+                const v = Math.max(0, raw);
+                if (v === 0) return;
+                const color0 = i === 0 ? color : shade(color, i * 22);
+                // Uma fatia com 100% vira um arco de ponto a ponto igual, que o SVG não desenha.
+                if (v >= pieTotal) {
+                  slices.push({ d: "M50 5 A45 45 0 1 1 49.99 5 Z", color: color0 });
+                  return;
+                }
+                const start = (acc / pieTotal) * 360;
                 acc += v;
-                const end = (acc / total) * 360;
+                const end = (acc / pieTotal) * 360;
                 const r = 45;
                 const cx = 50;
                 const cy = 50;
@@ -619,7 +629,7 @@ function Chart({
                 const large = end - start > 180 ? 1 : 0;
                 slices.push({
                   d: `M${cx} ${cy} L${x1} ${y1} A${r} ${r} 0 ${large} 1 ${x2} ${y2} Z`,
-                  color: i === 0 ? color : shade(color, i * 22),
+                  color: color0,
                 });
               });
               return slices.map((s, i) => <path key={i} d={s.d} fill={s.color} />);

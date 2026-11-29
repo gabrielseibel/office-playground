@@ -24,49 +24,49 @@ export function Footer() {
 
           <div>
             <h4 className="text-sm font-semibold">Explorar</h4>
-            <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+            <ul className="mt-2 space-y-0.5 text-sm text-muted-foreground">
               <li>
-                <Link className="hover:text-foreground" href="/word">
+                <Link className="inline-block py-1 transition-colors hover:text-foreground" href="/word">
                   Laboratório Word
                 </Link>
               </li>
               <li>
-                <Link className="hover:text-foreground" href="/excel">
+                <Link className="inline-block py-1 transition-colors hover:text-foreground" href="/excel">
                   Laboratório Excel
                 </Link>
               </li>
               <li>
-                <Link className="hover:text-foreground" href="/powerpoint">
+                <Link className="inline-block py-1 transition-colors hover:text-foreground" href="/powerpoint">
                   Laboratório PowerPoint
                 </Link>
               </li>
               <li>
-                <Link className="hover:text-foreground" href="/jogos">
+                <Link className="inline-block py-1 transition-colors hover:text-foreground" href="/jogos">
                   🎮 Arcade
                 </Link>
               </li>
               <li>
-                <Link className="hover:text-foreground" href="/conquistas">
+                <Link className="inline-block py-1 transition-colors hover:text-foreground" href="/conquistas">
                   🏆 Conquistas
                 </Link>
               </li>
               <li>
-                <Link className="hover:text-foreground" href="/sala-de-aula">
+                <Link className="inline-block py-1 transition-colors hover:text-foreground" href="/sala-de-aula">
                   🎓 Sala de Aula
                 </Link>
               </li>
               <li>
-                <Link className="hover:text-foreground" href="/desafio-mestre">
+                <Link className="inline-block py-1 transition-colors hover:text-foreground" href="/desafio-mestre">
                   👑 Desafio Mestre
                 </Link>
               </li>
               <li>
-                <Link className="hover:text-foreground" href="/informatica-essencial-uc2">
+                <Link className="inline-block py-1 transition-colors hover:text-foreground" href="/informatica-essencial-uc2">
                   🖥️ Informática Essencial UC2
                 </Link>
               </li>
               <li>
-                <Link className="hover:text-foreground" href="/informatica-essencial-uc3">
+                <Link className="inline-block py-1 transition-colors hover:text-foreground" href="/informatica-essencial-uc3">
                   🌐 Informática Essencial UC3
                 </Link>
               </li>
@@ -75,24 +75,24 @@ export function Footer() {
 
           <div>
             <h4 className="text-sm font-semibold">Descobrir</h4>
-            <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+            <ul className="mt-2 space-y-0.5 text-sm text-muted-foreground">
               <li>
-                <Link className="hover:text-foreground" href="/#dicas">
+                <Link className="inline-block py-1 transition-colors hover:text-foreground" href="/#dicas">
                   Atalhos e dicas
                 </Link>
               </li>
               <li>
-                <Link className="hover:text-foreground" href="/#curiosidades">
+                <Link className="inline-block py-1 transition-colors hover:text-foreground" href="/#curiosidades">
                   Curiosidades
                 </Link>
               </li>
               <li>
-                <Link className="hover:text-foreground" href="/#comparacoes">
+                <Link className="inline-block py-1 transition-colors hover:text-foreground" href="/#comparacoes">
                   Antes e depois
                 </Link>
               </li>
               <li>
-                <Link className="hover:text-foreground" href="/#sobre">
+                <Link className="inline-block py-1 transition-colors hover:text-foreground" href="/#sobre">
                   Sobre o projeto
                 </Link>
               </li>

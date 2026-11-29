@@ -114,12 +114,23 @@ function getRandom(min: number, max: number) {
   return Math.random() * (max - min) + min;
 }
 
-function randPos(seed: number) {
-  return {
-    x: getRandom(2, 90),
-    y: getRandom(8, 80),
-  };
-}
+/**
+ * Posições fixas nas laterais do hero (em %). Antes eram sorteadas em qualquer
+ * ponto da tela e caíam por cima do título e do texto. Ficam só nas faixas
+ * livres à esquerda e à direita do texto, e só aparecem em telas largas (xl).
+ */
+const POSITIONS: { x: number; y: number }[] = [
+  { x: 5, y: 16 },
+  { x: 90, y: 22 },
+  { x: 8, y: 58 },
+  { x: 92, y: 62 },
+  { x: 11, y: 38 },
+  { x: 88, y: 8 },
+  { x: 3, y: 82 },
+  { x: 94, y: 84 },
+  { x: 10, y: 90 },
+  { x: 89, y: 44 },
+];
 
 /**
  * Número de "partículas" de fundo. Mantido baixo de propósito: cada uma
@@ -136,7 +147,7 @@ export function HeroCanvas() {
   const prefersReducedMotion = useReducedMotion();
 
   React.useEffect(() => {
-    setPositions(ITEMS.map((_, i) => randPos(i)));
+    setPositions(POSITIONS);
   }, []);
 
   if (positions.length === 0) return null;
@@ -183,7 +194,7 @@ export function HeroCanvas() {
               left: `${pos.x}%`,
               top: `${pos.y}%`,
             }}
-            className={`grid place-items-center rounded-2xl p-2 ${item.className}`}
+            className={`hidden place-items-center rounded-2xl p-2 xl:grid ${item.className}`}
           >
             <item.Icon className="h-5 w-5" />
           </motion.div>

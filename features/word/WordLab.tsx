@@ -159,7 +159,7 @@ export function WordLab() {
         >
           <Link
             href="/#aplicativos"
-            className="inline-flex items-center gap-1 text-sm text-muted-foreground transition hover:text-foreground"
+            className="mx-auto flex min-h-8 w-fit items-center gap-1 rounded-md px-1.5 text-sm text-muted-foreground transition hover:text-foreground"
           >
             <ChevronLeft className="h-4 w-4" /> voltar
           </Link>
@@ -240,7 +240,7 @@ export function WordLab() {
                           aria-label={`Cor ${c}`}
                           style={{ background: c }}
                           className={cn(
-                            "h-4 w-4 rounded-full border border-black/10 transition hover:scale-110",
+                            "h-5 w-5 rounded-full border border-black/10 transition hover:scale-110 sm:h-4 sm:w-4",
                             color === c && "ring-2 ring-blue-500 ring-offset-1"
                           )}
                         />
