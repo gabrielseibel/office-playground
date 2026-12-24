@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import {
   Play,
   Compass,
@@ -11,7 +10,6 @@ import {
   MousePointer2,
 } from "lucide-react";
 import { HeroCanvas } from "@/components/illustrations/HeroCanvas";
-import { ScaleIn } from "@/components/ui/template";
 import { Button } from "@/components/ui/button";
 
 export function Hero() {
@@ -112,18 +110,14 @@ export function Hero() {
         </div>
       </div>
 
-      <ScaleIn delay={0.6}>
-        <motion.div
-          aria-hidden
-          className="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2"
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 2.5, ease: "easeInOut" }}
-        >
-          <div className="grid h-10 w-6 place-items-center rounded-full border border-foreground/15 bg-white/40 backdrop-blur-sm dark:bg-white/5">
-            <div className="h-2 w-1 animate-pulse rounded-full bg-foreground/40" />
-          </div>
-        </motion.div>
-      </ScaleIn>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2"
+      >
+        <div className="grid h-10 w-6 animate-bounce-soft place-items-center rounded-full border border-foreground/15 bg-white/40 backdrop-blur-sm dark:bg-white/5">
+          <div className="h-2 w-1 animate-pulse rounded-full bg-foreground/40" />
+        </div>
+      </div>
     </section>
   );
 }
