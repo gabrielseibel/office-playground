@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Cpu, Network, PlayCircle, FlaskConical } from "lucide-react";
 
 type Aula = { href: string; titulo: string; turma: string; resumo: string; tipo?: "aula" | "lab" };
@@ -72,7 +71,7 @@ export function GuiaCurso({ uc }: { uc: "uc2" | "uc3" }) {
       <div className="absolute inset-0 -z-20 bg-gradient-to-br from-slate-50 via-background to-blue-50/40 dark:from-slate-950/40 dark:via-background dark:to-blue-950/10" />
       <div className="absolute inset-0 -z-10 bg-grid opacity-30" />
       <div className="mx-auto max-w-5xl px-4 md:px-6">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+        <div className="animate-rise">
           <Link href="/#inicio" className="-mx-1.5 inline-flex min-h-8 items-center gap-1 rounded-md px-1.5 text-sm text-muted-foreground transition hover:text-foreground">
             <ChevronLeft className="h-4 w-4" /> voltar
           </Link>
@@ -83,7 +82,7 @@ export function GuiaCurso({ uc }: { uc: "uc2" | "uc3" }) {
             <h1 className="mt-3 text-3xl font-bold tracking-tight md:text-5xl">{g.titulo}</h1>
             <p className="mt-2 max-w-2xl text-muted-foreground">{g.texto}</p>
           </div>
-        </motion.div>
+        </div>
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {g.aulas.map((a) => (
             <Link key={a.href} href={a.href} className="glass-strong group rounded-3xl border p-6 shadow-soft-lg transition hover:-translate-y-0.5 hover:border-blue-500">

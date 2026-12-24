@@ -568,7 +568,7 @@ export function InfoEssencialUC2Aula1() {
       <div className="absolute inset-0 -z-10 bg-grid opacity-30" />
 
       <div className="mx-auto max-w-6xl px-4 md:px-6">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+        <div className="animate-rise">
           <Link href="/informatica-essencial-uc2" className="-mx-1.5 inline-flex min-h-8 items-center gap-1 rounded-md px-1.5 text-sm text-muted-foreground transition hover:text-foreground">
             <ChevronLeft className="h-4 w-4" /> voltar
           </Link>
@@ -581,7 +581,7 @@ export function InfoEssencialUC2Aula1() {
               Seis animações curtas e seis atividades para entender as camadas do computador, o que o sistema operacional faz, os requisitos do Windows 11 e como planejar uma instalação. Comece pelas animações.
             </p>
           </div>
-        </motion.div>
+        </div>
 
         <div className="mt-8 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {ABAS.map((a, k) => {

@@ -52,7 +52,18 @@ export function MasterChallenge() {
   const [tally, setTally] = React.useState<Tally>(emptyTally());
   const [xpEarned, setXpEarned] = React.useState(0);
 
-  if (!mounted) return null;
+  // Só o navegador sabe se o desafio está liberado: até lá, mostra a apresentação.
+  if (!mounted) {
+    return (
+      <div className="relative isolate min-h-screen overflow-hidden pt-24" aria-busy="true">
+        <div className="mx-auto max-w-2xl px-4 text-center md:px-6">
+          <Crown className="mx-auto h-14 w-14 text-amber-500" />
+          <h1 className="mt-4 text-3xl font-bold tracking-tight md:text-5xl">🏆 Desafio Mestre</h1>
+          <div className="mt-8 h-40 animate-pulse rounded-2xl bg-foreground/5" />
+        </div>
+      </div>
+    );
+  }
 
   const unlocked = state.correctByApp.word >= 1 && state.correctByApp.excel >= 1 && state.correctByApp.ppt >= 1;
 

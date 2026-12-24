@@ -11,8 +11,7 @@ interface Ctx {
 const ThemeContext = React.createContext<Ctx | null>(null);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const { dark, setDark } = useDarkMode();
-  const toggle = React.useCallback(() => setDark((d) => !d), [setDark]);
+  const { dark, toggle } = useDarkMode();
 
   return (
     <ThemeContext.Provider value={{ dark, toggle }}>

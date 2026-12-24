@@ -132,15 +132,17 @@ function TipRotator() {
         <Lightbulb className="h-4 w-4 text-amber-500" />
         Dica do momento
       </h3>
-      <motion.p
-        key={tipIndex}
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3 }}
-        className="mt-3 text-sm leading-relaxed text-muted-foreground"
-      >
-        {TIPS[tipIndex]}
-      </motion.p>
+      <AnimatePresence initial={false}>
+        <motion.p
+          key={tipIndex}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3 }}
+          className="mt-3 text-sm leading-relaxed text-muted-foreground"
+        >
+          {TIPS[tipIndex]}
+        </motion.p>
+      </AnimatePresence>
     </div>
   );
 }
@@ -269,12 +271,7 @@ export function PowerPointLab() {
   return (
     <div className="relative isolate min-h-screen bg-gradient-to-b from-orange-50/40 via-background to-background pt-24 dark:from-orange-950/10">
       <div className="mx-auto max-w-7xl px-4 md:px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          className="text-center"
-        >
+        <div className="animate-rise text-center">
           <Link
             href="/#aplicativos"
             className="mx-auto flex min-h-8 w-fit items-center gap-1 rounded-md px-1.5 text-sm text-muted-foreground transition hover:text-foreground"
@@ -296,15 +293,10 @@ export function PowerPointLab() {
             Monte, customize e anime apresentações em tempo real.
             Arraste formas, mude o tema, escolha transições.
           </p>
-        </motion.div>
+        </div>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_320px]">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.1 }}
-            className="overflow-hidden rounded-xl border border-black/10 bg-white shadow-soft-lg dark:border-white/10 dark:bg-[#1c1c22]"
-          >
+          <div className="animate-rise overflow-hidden rounded-xl border border-black/10 bg-white shadow-soft-lg dark:border-white/10 dark:bg-[#1c1c22]">
             <OfficeTitleBar color={PPT_COLOR} icon="P" fileName="Apresentação1 - PowerPoint" />
             <RibbonTabs color={PPT_COLOR} tabs={RIBBON_TABS} active="Página Inicial" />
 
@@ -399,7 +391,7 @@ export function PowerPointLab() {
             {/* Slide */}
             <div className="bg-[#e9e9ec] p-4 dark:bg-black/30 sm:p-8">
               <div className="mx-auto max-w-2xl overflow-hidden rounded-sm shadow-md">
-                <AnimatePresence mode="wait">
+                <AnimatePresence mode="wait" initial={false}>
                   <motion.div
                     key={`slide-${current}-${theme}`}
                     initial={transition.from}
@@ -559,14 +551,9 @@ export function PowerPointLab() {
                 <RefreshCw className="h-3.5 w-3.5" />
               </button>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.aside
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.4, delay: 0.15 }}
-            className="space-y-4"
-          >
+          <aside className="animate-rise space-y-4">
             <TipRotator />
 
             <div className="rounded-2xl border border-black/5 bg-white p-5 shadow-soft dark:border-white/10 dark:bg-white/5">
@@ -614,7 +601,7 @@ export function PowerPointLab() {
               explanation="O painel Designer (Design) sugere layouts com base no conteúdo do slide."
               app="ppt"
             />
-          </motion.aside>
+          </aside>
         </div>
       </div>
     </div>

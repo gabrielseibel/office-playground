@@ -293,7 +293,7 @@ export function DragGame() {
               dragged === tool.id && "ring-2 ring-purple-500 ring-offset-2"
             )}
           >
-            <span className="text-base">{tool.emoji}</span>
+            <span className="font-[system-ui] text-base">{tool.emoji}</span>
             {tool.name}
           </button>
         ))}
@@ -321,7 +321,7 @@ export function DragGame() {
                   key={t.id}
                   className="rounded-md bg-white px-2 py-1 text-xs shadow-sm dark:bg-white/10"
                 >
-                  {t.emoji} {t.name}
+                  <span className="font-[system-ui]">{t.emoji}</span> {t.name}
                 </span>
               ))}
             </div>
@@ -452,7 +452,7 @@ export function MemoryGame() {
             )}
           >
             {c.flipped || c.matched ? (
-              <span className={c.color}>{c.emoji}</span>
+              <span className={cn("font-[system-ui]", c.color)}>{c.emoji}</span>
             ) : (
               <span className="text-white">?</span>
             )}

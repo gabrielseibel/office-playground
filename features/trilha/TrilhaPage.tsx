@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ChevronLeft,
@@ -16,9 +15,11 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { AppParam } from "@/components/common/AppParam";
 import { MiniChallenge } from "@/components/common/MiniChallenge";
 import { useProgress } from "@/lib/progress";
-import { lessonsForApp, LESSON_TOTALS, type LessonApp } from "@/data/lessons";
+import { lessonsForApp, type LessonApp } from "@/data/lessons";
+import { LESSON_TOTALS } from "@/data/lessonTotals";
 
 const APP_META: Record<
   LessonApp,
@@ -63,18 +64,17 @@ const APP_META: Record<
 
 const APP_ORDER: LessonApp[] = ["word", "excel", "ppt"];
 
-function isLessonApp(value: string | null): value is LessonApp {
+function isLessonApp(value: string): value is LessonApp {
   return value === "word" || value === "excel" || value === "ppt";
 }
 
 export function TrilhaPage() {
   const { state, mounted, completeLesson } = useProgress();
-  const searchParams = useSearchParams();
-  const requestedApp = searchParams.get("app");
-  const [active, setActive] = React.useState<LessonApp>(
-    isLessonApp(requestedApp) ? requestedApp : "word"
+  const [active, setActive] = React.useState<LessonApp>("word");
+  // A primeira lição já vem aberta no HTML, para a página não pular ao carregar.
+  const [openLesson, setOpenLesson] = React.useState<string | null>(
+    () => lessonsForApp("word")[0]?.id ?? null
   );
-  const [openLesson, setOpenLesson] = React.useState<string | null>(null);
 
   const lessons = lessonsForApp(active);
   const completedIds = new Set(state.completedLessons);
@@ -102,15 +102,12 @@ export function TrilhaPage() {
 
   return (
     <div className="relative isolate min-h-screen overflow-hidden pt-24">
+      <AppParam onApp={(app) => isLessonApp(app) && setActive(app)} />
       <div className="absolute inset-0 -z-20 bg-gradient-to-br from-slate-50 via-background to-indigo-50/30 dark:from-slate-950/40 dark:via-background dark:to-indigo-950/10" />
       <div className="absolute inset-0 -z-10 bg-grid opacity-30" />
 
       <div className="mx-auto max-w-4xl px-4 md:px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center"
-        >
+        <div className="animate-rise text-center">
           <Link
             href="/#inicio"
             className="mx-auto flex min-h-8 w-fit items-center gap-1 rounded-md px-1.5 text-sm text-muted-foreground transition hover:text-foreground"
@@ -132,7 +129,7 @@ export function TrilhaPage() {
             Um passo de cada vez: leia a mini aula, responda o desafio e siga
             para o próximo. Sem pular etapas, sem enrolação.
           </p>
-        </motion.div>
+        </div>
 
         {/* Seletor de app */}
         <div className="mx-auto mt-8 flex max-w-md items-center gap-1 rounded-2xl border border-white/20 bg-white/60 p-1 backdrop-blur-md dark:border-white/10 dark:bg-white/5">

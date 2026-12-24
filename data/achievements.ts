@@ -1,5 +1,5 @@
 import type { Achievement } from "@/types/game";
-import { LESSON_TOTALS } from "@/data/lessons";
+import { LESSON_TOTALS } from "@/data/lessonTotals";
 
 function completedIn(s: { completedLessons: string[] }, prefix: string) {
   return s.completedLessons.filter((id) => id.startsWith(prefix)).length;

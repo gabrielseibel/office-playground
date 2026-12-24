@@ -754,9 +754,3 @@ export const LESSONS: Lesson[] = [
 export function lessonsForApp(app: LessonApp) {
   return LESSONS.filter((l) => l.app === app).sort((a, b) => a.order - b.order);
 }
-
-export const LESSON_TOTALS: Record<LessonApp, number> = {
-  word: LESSONS.filter((l) => l.app === "word").length,
-  excel: LESSONS.filter((l) => l.app === "excel").length,
-  ppt: LESSONS.filter((l) => l.app === "ppt").length,
-};

@@ -169,7 +169,7 @@ function Quiz({ itens, categoria, instrucao }: { itens: ItemQuiz[]; categoria: s
         </span>
         <span>{acertos} acertos</span>
       </div>
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
         <motion.div key={pos} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
           <div className="rounded-2xl border border-foreground/10 bg-white/50 p-5 text-lg font-semibold md:text-2xl dark:bg-white/5">{item.pergunta}</div>
           <div className={cn("mt-4 grid gap-3", item.opcoes.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : item.opcoes.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3")}>
@@ -633,7 +633,7 @@ export function InfoEssencialAula5() {
       <div className="absolute inset-0 -z-10 bg-grid opacity-30" />
 
       <div className="mx-auto max-w-6xl px-4 md:px-6">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+        <div className="animate-rise">
           <Link href="/informatica-essencial-uc2" className="-mx-1.5 inline-flex min-h-8 items-center gap-1 rounded-md px-1.5 text-sm text-muted-foreground transition hover:text-foreground">
             <ChevronLeft className="h-4 w-4" /> voltar
           </Link>
@@ -647,7 +647,7 @@ export function InfoEssencialAula5() {
               feitas com o colega no mesmo computador.
             </p>
           </div>
-        </motion.div>
+        </div>
 
         <div className="mt-8 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {ABAS.map((a) => {

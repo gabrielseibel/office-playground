@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { TrilhaPage } from "@/features/trilha/TrilhaPage";
+import { lessonsForApp } from "@/data/lessons";
+import { LESSON_TOTALS } from "@/data/lessonTotals";
+
+for (const app of ["word", "excel", "ppt"] as const) {
+  if (lessonsForApp(app).length !== LESSON_TOTALS[app]) {
+    throw new Error(`data/lessonTotals.ts está desatualizado: ${app} tem ${lessonsForApp(app).length} lições.`);
+  }
+}
 
 export const metadata: Metadata = {
   title: "Trilha de Aprendizagem",
@@ -9,9 +16,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return (
-    <Suspense fallback={null}>
-      <TrilhaPage />
-    </Suspense>
-  );
+  return <TrilhaPage />;
 }

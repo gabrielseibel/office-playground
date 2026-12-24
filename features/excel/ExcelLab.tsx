@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ChevronLeft,
   Sparkles,
@@ -139,15 +139,17 @@ function TipRotator() {
         <Lightbulb className="h-4 w-4 text-amber-500" />
         Próximo passo
       </h3>
-      <motion.p
-        key={tipIndex}
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3 }}
-        className="mt-3 text-sm leading-relaxed text-muted-foreground"
-      >
-        {STEPS[tipIndex]}
-      </motion.p>
+      <AnimatePresence initial={false}>
+        <motion.p
+          key={tipIndex}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3 }}
+          className="mt-3 text-sm leading-relaxed text-muted-foreground"
+        >
+          {STEPS[tipIndex]}
+        </motion.p>
+      </AnimatePresence>
     </div>
   );
 }
@@ -221,12 +223,7 @@ export function ExcelLab() {
   return (
     <div className="relative isolate min-h-screen bg-gradient-to-b from-emerald-50/40 via-background to-background pt-24 dark:from-emerald-950/10">
       <div className="mx-auto max-w-7xl px-4 md:px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          className="text-center"
-        >
+        <div className="animate-rise text-center">
           <Link
             href="/#aplicativos"
             className="mx-auto flex min-h-8 w-fit items-center gap-1 rounded-md px-1.5 text-sm text-muted-foreground transition hover:text-foreground"
@@ -248,15 +245,10 @@ export function ExcelLab() {
             Colunas com letras, linhas com números — uma planilha de verdade,
             com fórmulas reais e um gráfico que reage ao que você digita.
           </p>
-        </motion.div>
+        </div>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_320px]">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.1 }}
-            className="overflow-hidden rounded-xl border border-black/10 bg-white shadow-soft-lg dark:border-white/10 dark:bg-[#1c1c22]"
-          >
+          <div className="animate-rise overflow-hidden rounded-xl border border-black/10 bg-white shadow-soft-lg dark:border-white/10 dark:bg-[#1c1c22]">
             <OfficeTitleBar color={EXCEL_COLOR} icon="X" fileName="Pasta1 - Excel" />
             <RibbonTabs color={EXCEL_COLOR} tabs={RIBBON_TABS} active="Página Inicial" />
 
@@ -418,14 +410,9 @@ export function ExcelLab() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.aside
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.4, delay: 0.15 }}
-            className="space-y-4"
-          >
+          <aside className="animate-rise space-y-4">
             <TipRotator />
 
             <div className="space-y-2 rounded-2xl border border-emerald-200/60 bg-emerald-50/60 p-4 dark:border-emerald-400/20 dark:bg-emerald-400/5">
@@ -458,7 +445,7 @@ export function ExcelLab() {
               explanation="No Excel em português usamos SOMA(intervalo) — ex: =SOMA(A1:A10)."
               app="excel"
             />
-          </motion.aside>
+          </aside>
         </div>
       </div>
     </div>

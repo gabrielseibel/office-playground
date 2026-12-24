@@ -60,6 +60,15 @@ const config: Config = {
           "0%, 100%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(-12px)" },
         },
+        drift: {
+          "0%, 100%": { transform: "translate(0, 0) rotate(0deg)" },
+          "33%": { transform: "translate(18px, -16px) rotate(6deg)" },
+          "66%": { transform: "translate(-10px, 12px) rotate(-4deg)" },
+        },
+        twinkle: {
+          "0%, 100%": { opacity: "0.2" },
+          "50%": { opacity: "0.8" },
+        },
         shimmer: {
           "0%": { backgroundPosition: "-200% 0" },
           "100%": { backgroundPosition: "200% 0" },
@@ -71,6 +80,11 @@ const config: Config = {
         slideDown: {
           "0%": { transform: "translateY(-40px)", opacity: "0" },
           "100%": { transform: "translateY(0)", opacity: "1" },
+        },
+        // Só desloca, sem partir de opacity: 0, para o texto do topo já vir visível no HTML.
+        rise: {
+          "0%": { transform: "translateY(16px)" },
+          "100%": { transform: "translateY(0)" },
         },
         fadeIn: {
           "0%": { opacity: "0" },
@@ -100,9 +114,12 @@ const config: Config = {
       },
       animation: {
         float: "float 6s ease-in-out infinite",
+        drift: "drift 8s ease-in-out infinite",
+        twinkle: "twinkle 8s ease-in-out infinite",
         shimmer: "shimmer 2.5s linear infinite",
         "slide-up": "slideUp 0.6s ease-out forwards",
         "slide-down": "slideDown 0.6s ease-out forwards",
+        rise: "rise 0.5s cubic-bezier(0.22, 1, 0.36, 1)",
         "fade-in": "fadeIn 0.6s ease-out forwards",
         "scale-in": "scaleIn 0.5s ease-out forwards",
         gradient: "gradient 8s ease infinite",

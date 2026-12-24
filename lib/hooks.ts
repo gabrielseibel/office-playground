@@ -1,24 +1,29 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+
+function applyTheme(dark: boolean) {
+  document.documentElement.classList.toggle("dark", dark);
+  window.localStorage.setItem("theme", dark ? "dark" : "light");
+}
 
 export function useDarkMode() {
   const [dark, setDark] = useState(false);
 
+  // O script de app/layout.tsx já aplicou o tema antes da primeira pintura.
   useEffect(() => {
-    const stored = window.localStorage.getItem("theme");
-    const prefers = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const initial = stored ? stored === "dark" : prefers;
+    const initial = document.documentElement.classList.contains("dark");
     setDark(initial);
+    applyTheme(initial);
   }, []);
 
-  useEffect(() => {
-    if (typeof document === "undefined") return;
-    document.documentElement.classList.toggle("dark", dark);
-    window.localStorage.setItem("theme", dark ? "dark" : "light");
-  }, [dark]);
+  const toggle = useCallback(() => {
+    const next = !document.documentElement.classList.contains("dark");
+    setDark(next);
+    applyTheme(next);
+  }, []);
 
-  return { dark, setDark } as const;
+  return { dark, toggle } as const;
 }
 
 export function useHasMounted() {

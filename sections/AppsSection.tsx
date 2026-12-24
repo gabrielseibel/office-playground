@@ -171,7 +171,7 @@ function AppMini({ app }: { app: AppId }) {
             key={i}
             className={`grid h-6 place-items-center rounded text-[10px] font-medium ${
               c === "Σ"
-                ? "bg-emerald-500/30 text-emerald-900 dark:text-emerald-200"
+                ? "bg-emerald-500/30 font-[system-ui] text-emerald-900 dark:text-emerald-200"
                 : "bg-white/60 text-foreground/70 dark:bg-white/5"
             }`}
           >

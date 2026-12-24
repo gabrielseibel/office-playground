@@ -87,13 +87,11 @@ export function ComparisonSection() {
             </AnimatePresence>
 
             <div className="flex items-center justify-center">
-              <motion.div
-                animate={{ y: [0, 6, 0] }}
-                transition={{ repeat: Infinity, duration: 2 }}
-                className={`grid h-12 w-12 place-items-center rounded-full border ${c.ring} ${c.bg}`}
+              <div
+                className={`grid h-12 w-12 animate-bounce-soft place-items-center rounded-full border [animation-duration:2s] ${c.ring} ${c.bg}`}
               >
                 <ArrowDown className={`h-5 w-5 ${c.text}`} />
-              </motion.div>
+              </div>
             </div>
 
             <AnimatePresence mode="wait">

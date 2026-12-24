@@ -7,13 +7,7 @@ import { Dices, Trophy, GraduationCap, Crown, ArrowRight, Compass } from "lucide
 import { cn } from "@/lib/utils";
 import { useProgress } from "@/lib/progress";
 import { XPBar } from "@/components/game/XPBar";
-import { ACTIVITIES } from "@/data/activities";
-
-const TOTALS = {
-  word: ACTIVITIES.filter((a) => a.app === "word").length,
-  excel: ACTIVITIES.filter((a) => a.app === "excel").length,
-  ppt: ACTIVITIES.filter((a) => a.app === "ppt").length,
-};
+import type { ActivityTotals } from "@/data/activityTotals";
 
 const QUICK_LINKS = [
   { href: "/trilha", emoji: "🧭", label: "Trilha", icon: Compass, color: "from-slate-500 to-slate-700" },
@@ -23,7 +17,7 @@ const QUICK_LINKS = [
   { href: "/desafio-mestre", emoji: "👑", label: "Desafio Mestre", icon: Crown, color: "from-rose-500 to-amber-500" },
 ];
 
-export function JourneyDashboard() {
+export function JourneyDashboard({ totals }: { totals: ActivityTotals }) {
   const { state, mounted } = useProgress();
 
   // Sem progresso ainda: não empurrar um dashboard vazio para quem acabou de chegar.
@@ -31,7 +25,7 @@ export function JourneyDashboard() {
 
   const apps: Array<"word" | "excel" | "ppt"> = ["word", "excel", "ppt"];
   const leastPracticed = apps.sort(
-    (a, b) => state.correctByApp[a] / Math.max(1, TOTALS[a]) - state.correctByApp[b] / Math.max(1, TOTALS[b])
+    (a, b) => state.correctByApp[a] / Math.max(1, totals[a]) - state.correctByApp[b] / Math.max(1, totals[b])
   )[0];
 
   return (

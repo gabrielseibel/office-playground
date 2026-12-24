@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ChevronLeft,
@@ -44,7 +45,8 @@ import {
   GPT_MBR,
   MISSOES_BIOS,
 } from "@/data/cursoInfoEssencialUC2Aula2";
-import { SimInstalacao, SimParticoes } from "@/features/curso/simuladores/SimWindows";
+import { PanelSkeleton } from "@/components/common/PanelSkeleton";
+import { useIdlePreload } from "@/lib/preload";
 
 
 function embaralhar<T>(lista: T[]): T[] {
@@ -493,7 +495,13 @@ const ABAS: { id: Aba; titulo: string; formato: string; icon: React.ComponentTyp
   { id: "apoio", titulo: "Materiais de apoio", formato: "Consulta e impressão", icon: BookOpen },
 ];
 
+// Os simuladores são a maior parte do JavaScript da aula, e ela abre nas animações.
+const loadSim = () => import("@/features/curso/simuladores/SimWindows");
+const SimInstalacao = dynamic(() => loadSim().then((m) => m.SimInstalacao), { loading: PanelSkeleton });
+const SimParticoes = dynamic(() => loadSim().then((m) => m.SimParticoes), { loading: PanelSkeleton });
+
 export function InfoEssencialUC2Aula2() {
+  useIdlePreload(loadSim);
   const [aba, setAba] = React.useState<Aba>("videos");
   const [telaCheia, setTelaCheia] = React.useState(false);
   const painelRef = React.useRef<HTMLDivElement>(null);
@@ -520,7 +528,7 @@ export function InfoEssencialUC2Aula2() {
       <div className="absolute inset-0 -z-20 bg-gradient-to-br from-slate-50 via-background to-blue-50/40 dark:from-slate-950/40 dark:via-background dark:to-blue-950/10" />
       <div className="absolute inset-0 -z-10 bg-grid opacity-30" />
       <div className="mx-auto max-w-6xl px-4 md:px-6">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+        <div className="animate-rise">
           <Link href="/informatica-essencial-uc2" className="-mx-1.5 inline-flex min-h-8 items-center gap-1 rounded-md px-1.5 text-sm text-muted-foreground transition hover:text-foreground">
             <ChevronLeft className="h-4 w-4" /> voltar
           </Link>
@@ -533,7 +541,7 @@ export function InfoEssencialUC2Aula2() {
               Cinco animações, dois simuladores, seis atividades e materiais de apoio para criar o pendrive de instalação, cuidar do disco e das partições, passar pelas telas do instalador do Windows 11 e diagnosticar problemas de boot. Comece pelas animações.
             </p>
           </div>
-        </motion.div>
+        </div>
 
         <div className="mt-8 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {ABAS.map((a, k) => {
