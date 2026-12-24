@@ -18,6 +18,9 @@ const nextConfig = {
   reactStrictMode: false,
   output: "export",
   basePath,
+  // Mantém a barra final de "/office-playground/". Sem ela, o pré-carregamento
+  // da Início procura /office-playground.txt (404) e o clique recarrega tudo.
+  skipTrailingSlashRedirect: true,
   // O iframe das animações em public/ precisa saber o subcaminho do site.
   env: { NEXT_PUBLIC_BASE_PATH: basePath },
   images: {

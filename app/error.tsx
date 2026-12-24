@@ -30,7 +30,7 @@ export default function GlobalError({
           Tentar de novo
         </Button>
         <Button asChild>
-          <a href="/">Voltar para o início</a>
+          <a href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/`}>Voltar para o início</a>
         </Button>
       </div>
     </main>
