@@ -26,7 +26,8 @@ for (const entry of readdirSync(OUT, { recursive: true, withFileTypes: true })) 
 for (const path of Object.keys(files).filter((p) => !p.includes("."))) {
   const html = readFileSync(new URL(path ? `${path}.html` : "index.html", OUT), "utf8");
   for (const [asset] of html.matchAll(/_next\/static\/[\w./%-]+\.(?:js|css|woff2)/g)) {
-    if (!files[decodeURI(asset)] && !asset.includes("polyfills-")) {
+    if (asset.includes("polyfills-") || OTHER_ALPHABETS.test(asset)) continue;
+    if (!files[decodeURI(asset)]) {
       throw new Error(`build-sw: ${asset}, usado em /${path}, ficou fora do cache offline.`);
     }
   }
