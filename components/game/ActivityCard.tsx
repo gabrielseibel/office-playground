@@ -14,7 +14,7 @@ export interface ActivityResult {
 }
 
 /** Reordenar exige o Framer Motion completo, então só é baixado à parte. */
-export const loadOrderList = () => import("./OrderList");
+const loadOrderList = () => import("./OrderList");
 const OrderList = dynamic(() => loadOrderList().then((mod) => mod.OrderList), { loading: PanelSkeleton });
 
 interface ActivityCardProps {
