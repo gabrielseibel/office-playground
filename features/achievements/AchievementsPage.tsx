@@ -6,16 +6,9 @@ import { cn } from "@/lib/utils";
 import { useProgress } from "@/lib/progress";
 import { XPBar } from "@/components/game/XPBar";
 import { ACHIEVEMENTS } from "@/data/achievements";
-import { ACTIVITIES } from "@/data/activities";
+import type { ActivityTotals } from "@/data/activityTotals";
 
-const TOTALS = {
-  word: ACTIVITIES.filter((a) => a.app === "word").length,
-  excel: ACTIVITIES.filter((a) => a.app === "excel").length,
-  ppt: ACTIVITIES.filter((a) => a.app === "ppt").length,
-  info: ACTIVITIES.filter((a) => a.app === "info").length,
-};
-
-export function AchievementsPage() {
+export function AchievementsPage({ totals }: { totals: ActivityTotals }) {
   const { state, mounted, resetProgress } = useProgress();
   const [confirming, setConfirming] = React.useState(false);
 
@@ -52,10 +45,10 @@ export function AchievementsPage() {
           <div className="rounded-2xl border border-white/20 bg-white/60 p-5 backdrop-blur-md dark:border-white/10 dark:bg-white/5">
             <h3 className="text-sm font-semibold">Sua jornada</h3>
             <div className="mt-3 space-y-3">
-              <JourneyRow emoji="📝" label="Word" value={state.correctByApp.word} total={TOTALS.word} suffix={pending} color="bg-blue-500" />
-              <JourneyRow emoji="📊" label="Excel" value={state.correctByApp.excel} total={TOTALS.excel} suffix={pending} color="bg-emerald-500" />
-              <JourneyRow emoji="🎨" label="PowerPoint" value={state.correctByApp.ppt} total={TOTALS.ppt} suffix={pending} color="bg-orange-500" />
-              <JourneyRow emoji="💻" label="Informática" value={state.correctByApp.info} total={TOTALS.info} suffix={pending} color="bg-teal-500" />
+              <JourneyRow emoji="📝" label="Word" value={state.correctByApp.word} total={totals.word} suffix={pending} color="bg-blue-500" />
+              <JourneyRow emoji="📊" label="Excel" value={state.correctByApp.excel} total={totals.excel} suffix={pending} color="bg-emerald-500" />
+              <JourneyRow emoji="🎨" label="PowerPoint" value={state.correctByApp.ppt} total={totals.ppt} suffix={pending} color="bg-orange-500" />
+              <JourneyRow emoji="💻" label="Informática" value={state.correctByApp.info} total={totals.info} suffix={pending} color="bg-teal-500" />
               <JourneyRow
                 emoji="🏆"
                 label="Desafio Mestre"

@@ -2,39 +2,20 @@
 
 import * as React from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, Gamepad2, Dices, RotateCcw } from "lucide-react";
+import { ChevronLeft, Gamepad2, Dices } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AppParam } from "@/components/common/AppParam";
-import { recordAnswer } from "@/lib/progress";
+import { PanelSkeleton } from "@/components/common/PanelSkeleton";
+import { useIdlePreload } from "@/lib/preload";
 import { XPPill } from "@/components/game/XPBar";
-import { ActivityCard, type ActivityResult } from "@/components/game/ActivityCard";
-import { QuizRunner } from "@/components/game/QuizRunner";
-import { FormattingDetective } from "@/components/game/FormattingDetective";
-import { CellHunt } from "@/components/game/CellHunt";
-import { KeyboardBattle } from "@/components/game/KeyboardBattle";
-import { SixtySeconds } from "@/components/game/SixtySeconds";
-import { ExcelFillGame } from "@/components/game/ExcelFillGame";
-import { LightningPresentation } from "@/components/game/LightningPresentation";
-import { MemoryMatch } from "@/components/game/MemoryMatch";
-import { activitiesFor, ACTIVITIES } from "@/data/activities";
-import { INFO_CATEGORIES } from "@/data/activitiesInfo";
-import {
-  WORD_MEMORY_PAIRS,
-  EXCEL_MEMORY_PAIRS,
-  PPT_MEMORY_PAIRS,
-  MIXED_MEMORY_PAIRS,
-  INFO_MEMORY_PAIRS,
-} from "@/data/memoryPairs";
-import {
-  DragGame,
-  MemoryGame,
-  QuizGame,
-  ShortcutGame,
-  PlanGame,
-  SlideOrderGame,
-} from "./GamesHub";
 import type { AppId, Difficulty } from "@/types/game";
+
+// Os jogos e o banco de perguntas são o grosso do peso desta página: ficam em
+// um arquivo à parte, baixado depois que a lista já está na tela.
+const loadGames = () => import("./ArcadeGames");
+const ArcadeGame = dynamic(() => loadGames().then((m) => m.ArcadeGame), { loading: PanelSkeleton });
 
 type AppFilter = AppId | "all";
 type DifficultyFilter = Difficulty | "todas";
@@ -47,46 +28,10 @@ interface GameDef {
   description: string;
   emoji: string;
   color: string;
-  render: () => React.ReactNode;
-}
-
-function SingleActivityGame({ activityId }: { activityId: string }) {
-  const [round, setRound] = React.useState(0);
-  const activity = ACTIVITIES.find((a) => a.id === activityId)!;
-  const [done, setDone] = React.useState(false);
-
-  function handleComplete(result: ActivityResult) {
-    recordAnswer({
-      app: activity.app,
-      category: activity.category,
-      correct: result.correct,
-      timeMs: result.timeMs,
-      points: activity.points,
-    });
-    setDone(true);
-  }
-
-  return (
-    <div>
-      <ActivityCard key={round} activity={activity} onComplete={handleComplete} />
-      {done && (
-        <button
-          onClick={() => {
-            setRound((r) => r + 1);
-            setDone(false);
-          }}
-          className="mt-4 inline-flex items-center gap-1 rounded-xl border border-white/20 bg-white/60 px-3 py-2 text-xs hover:bg-white dark:border-white/10 dark:bg-white/5"
-        >
-          <RotateCcw className="h-3 w-3" /> tentar de novo
-        </button>
-      )}
-    </div>
-  );
 }
 
 function infoQuiz(
   id: string,
-  category: string,
   difficulty: Difficulty,
   title: string,
   description: string,
@@ -100,27 +45,21 @@ function infoQuiz(
     description,
     emoji,
     color: "from-teal-500 to-cyan-700",
-    render: () => (
-      <QuizRunner
-        length={10}
-        activities={activitiesFor("info", "todas").filter((a) => a.category === category)}
-      />
-    ),
   };
 }
 
 const INFO_GAMES: GameDef[] = [
-  infoQuiz("arquivos", INFO_CATEGORIES.arquivos, "facil", "Sistema e Arquivos", "Pastas, extensões, área de transferência e Painel de Controle.", "📁"),
-  infoQuiz("utilitarios", INFO_CATEGORIES.utilitarios, "facil", "Utilitários", "Antivírus, leitor de PDF, compactador, reprodutor e navegador: para que serve cada um.", "🧰"),
-  infoQuiz("internet", INFO_CATEGORIES.internet, "facil", "Internet e Navegadores", "Domínio, https, download, upload, roteador e como pesquisar direito.", "🌐"),
-  infoQuiz("seguranca", INFO_CATEGORIES.seguranca, "medio", "Segurança Digital", "Senhas, phishing, malware, backup e boas práticas na internet.", "🛡️"),
-  infoQuiz("hardware", INFO_CATEGORIES.hardware, "medio", "Hardware e Periféricos", "Entrada e saída, RAM, processador, drivers, licenças e BIOS.", "🖥️"),
-  infoQuiz("email", INFO_CATEGORIES.email, "medio", "E-mail e Agenda", "Arquivar x excluir, grupos, marcadores, filtros, assinatura e eventos.", "📧"),
-  infoQuiz("nuvem", INFO_CATEGORIES.nuvem, "medio", "Nuvem e Google", "Drive, compartilhamento, Docs, Forms e trabalho colaborativo.", "☁️"),
-  infoQuiz("formulas", INFO_CATEGORIES.planilhas, "medio", "Revisão de Fórmulas", "SOMA, MÉDIA, MAIOR, SE, CONT.SE, SOMASE e alça de preenchimento.", "🧮"),
-  infoQuiz("abnt", INFO_CATEGORIES.abnt, "medio", "Word no Padrão ABNT", "Fonte, margens, espaçamento, recuo, alinhamento e numeração.", "📐"),
-  infoQuiz("ia", INFO_CATEGORIES.ia, "facil", "IA no Escritório", "Prompt, ética, plágio e como usar a IA sem cair em armadilhas.", "🤖"),
-  infoQuiz("marketing", INFO_CATEGORIES.marketing, "medio", "Marketing e Mídias Sociais", "Funil, persona, KPI, CPC, CPM, lead, landing page e inbound.", "📣"),
+  infoQuiz("arquivos", "facil", "Sistema e Arquivos", "Pastas, extensões, área de transferência e Painel de Controle.", "📁"),
+  infoQuiz("utilitarios", "facil", "Utilitários", "Antivírus, leitor de PDF, compactador, reprodutor e navegador: para que serve cada um.", "🧰"),
+  infoQuiz("internet", "facil", "Internet e Navegadores", "Domínio, https, download, upload, roteador e como pesquisar direito.", "🌐"),
+  infoQuiz("seguranca", "medio", "Segurança Digital", "Senhas, phishing, malware, backup e boas práticas na internet.", "🛡️"),
+  infoQuiz("hardware", "medio", "Hardware e Periféricos", "Entrada e saída, RAM, processador, drivers, licenças e BIOS.", "🖥️"),
+  infoQuiz("email", "medio", "E-mail e Agenda", "Arquivar x excluir, grupos, marcadores, filtros, assinatura e eventos.", "📧"),
+  infoQuiz("nuvem", "medio", "Nuvem e Google", "Drive, compartilhamento, Docs, Forms e trabalho colaborativo.", "☁️"),
+  infoQuiz("formulas", "medio", "Revisão de Fórmulas", "SOMA, MÉDIA, MAIOR, SE, CONT.SE, SOMASE e alça de preenchimento.", "🧮"),
+  infoQuiz("abnt", "medio", "Word no Padrão ABNT", "Fonte, margens, espaçamento, recuo, alinhamento e numeração.", "📐"),
+  infoQuiz("ia", "facil", "IA no Escritório", "Prompt, ética, plágio e como usar a IA sem cair em armadilhas.", "🤖"),
+  infoQuiz("marketing", "medio", "Marketing e Mídias Sociais", "Funil, persona, KPI, CPC, CPM, lead, landing page e inbound.", "📣"),
   {
     id: "info-memoria",
     app: "info",
@@ -129,7 +68,6 @@ const INFO_GAMES: GameDef[] = [
     description: "Combine cada ferramenta com a sua função: antivírus, roteador, backup e mais.",
     emoji: "🧠",
     color: "from-teal-500 to-cyan-700",
-    render: () => <MemoryMatch pairs={INFO_MEMORY_PAIRS} app="info" />,
   },
   {
     id: "info-desafio",
@@ -139,12 +77,6 @@ const INFO_GAMES: GameDef[] = [
     description: "15 perguntas sorteadas de todo o conteúdo de Informática Básica e Essencial.",
     emoji: "🏁",
     color: "from-teal-500 to-cyan-700",
-    render: () => (
-      <QuizRunner
-        length={15}
-        activities={activitiesFor("info", "todas").filter((a) => a.type === "mcq" || a.type === "true-false")}
-      />
-    ),
   },
 ];
 
@@ -158,7 +90,6 @@ const GAMES: GameDef[] = [
     description: "Um documento bagunçado esconde 5 erros de formatação. Clique em todos!",
     emoji: "🔎",
     color: "from-blue-500 to-indigo-700",
-    render: () => <FormattingDetective />,
   },
   {
     id: "organize-documento",
@@ -168,7 +99,6 @@ const GAMES: GameDef[] = [
     description: "Arraste as partes de um trabalho escolar até a ordem correta.",
     emoji: "📄",
     color: "from-blue-500 to-indigo-700",
-    render: () => <SingleActivityGame activityId="w-org-6" />,
   },
   {
     id: "palavras-em-acao",
@@ -178,7 +108,6 @@ const GAMES: GameDef[] = [
     description: "Formatação de textos: negrito, itálico, alinhamento e muito mais.",
     emoji: "⚡",
     color: "from-blue-500 to-indigo-700",
-    render: () => <QuizRunner activities={activitiesFor("word", "todas").filter((a) => a.category === "formatacao")} />,
   },
   {
     id: "situacoes-word",
@@ -188,7 +117,6 @@ const GAMES: GameDef[] = [
     description: "Currículo, convite, carta formal — quando usar cada formatação.",
     emoji: "🗂️",
     color: "from-blue-500 to-indigo-700",
-    render: () => <QuizRunner activities={activitiesFor("word", "todas").filter((a) => a.category === "situacoes-reais")} />,
   },
   {
     id: "word-memory",
@@ -198,7 +126,6 @@ const GAMES: GameDef[] = [
     description: "Encontre os pares: NEGRITO ↔ Ctrl+N, SALVAR ↔ Ctrl+B e mais.",
     emoji: "🧠",
     color: "from-blue-500 to-indigo-700",
-    render: () => <MemoryMatch pairs={WORD_MEMORY_PAIRS} app="word" />,
   },
   {
     id: "atalhos-word",
@@ -208,7 +135,6 @@ const GAMES: GameDef[] = [
     description: "Salvar, abrir, negrito, centralizar… os atalhos do Word no Microsoft 365.",
     emoji: "⌨️",
     color: "from-blue-500 to-indigo-700",
-    render: () => <QuizRunner length={10} activities={activitiesFor("word", "todas").filter((a) => a.category === "atalhos")} />,
   },
 
   // EXCEL
@@ -220,7 +146,6 @@ const GAMES: GameDef[] = [
     description: "Encontre a célula certa numa grade que cresce a cada rodada.",
     emoji: "🎯",
     color: "from-emerald-500 to-green-700",
-    render: () => <CellHunt />,
   },
   {
     id: "formulas-em-acao",
@@ -230,7 +155,6 @@ const GAMES: GameDef[] = [
     description: "SOMA, MÉDIA, MÁXIMO, MÍNIMO e CONT.NÚM na prática.",
     emoji: "🧮",
     color: "from-emerald-500 to-green-700",
-    render: () => <QuizRunner activities={activitiesFor("excel", "todas").filter((a) => a.category === "formulas")} />,
   },
   {
     id: "situacoes-excel",
@@ -240,7 +164,6 @@ const GAMES: GameDef[] = [
     description: "Mesada, lojinha, estoque — matemática do dia a dia com o Excel.",
     emoji: "🏪",
     color: "from-emerald-500 to-green-700",
-    render: () => <QuizRunner activities={activitiesFor("excel", "todas").filter((a) => a.category === "situacoes-reais")} />,
   },
   {
     id: "grafico-certo",
@@ -250,7 +173,6 @@ const GAMES: GameDef[] = [
     description: "Pizza, barras ou linhas? Escolha o gráfico ideal para cada situação.",
     emoji: "📈",
     color: "from-emerald-500 to-green-700",
-    render: () => <QuizRunner activities={activitiesFor("excel", "todas").filter((a) => a.category === "graficos")} />,
   },
   {
     id: "mercado-excel",
@@ -260,7 +182,6 @@ const GAMES: GameDef[] = [
     description: "Calcule o total, o troco e a quantidade de uma compra de verdade.",
     emoji: "🛒",
     color: "from-emerald-500 to-green-700",
-    render: () => <ExcelFillGame />,
   },
   {
     id: "excel-memory",
@@ -270,7 +191,6 @@ const GAMES: GameDef[] = [
     description: "Combine células, fórmulas e conceitos do Excel em pares.",
     emoji: "🧠",
     color: "from-emerald-500 to-green-700",
-    render: () => <MemoryMatch pairs={EXCEL_MEMORY_PAIRS} app="excel" />,
   },
   {
     id: "monte-planilha",
@@ -280,7 +200,6 @@ const GAMES: GameDef[] = [
     description: "Faça as vendas crescerem mês a mês e descubra o total geral.",
     emoji: "📊",
     color: "from-emerald-500 to-green-700",
-    render: () => <PlanGame />,
   },
   {
     id: "atalhos-excel",
@@ -290,7 +209,6 @@ const GAMES: GameDef[] = [
     description: "Guias com Alt, ocultar linhas e colunas, salvar e mais — no Microsoft 365.",
     emoji: "⌨️",
     color: "from-emerald-500 to-green-700",
-    render: () => <QuizRunner length={10} activities={activitiesFor("excel", "todas").filter((a) => a.category === "atalhos")} />,
   },
 
   // POWERPOINT
@@ -302,7 +220,6 @@ const GAMES: GameDef[] = [
     description: "Design, contraste, hierarquia — o que faz um slide funcionar.",
     emoji: "✨",
     color: "from-orange-500 to-red-600",
-    render: () => <QuizRunner activities={activitiesFor("ppt", "todas").filter((a) => a.category === "design")} />,
   },
   {
     id: "monte-slide",
@@ -312,7 +229,6 @@ const GAMES: GameDef[] = [
     description: "Organize título, texto, imagem, ícone e rodapé na ordem certa.",
     emoji: "🧩",
     color: "from-orange-500 to-red-600",
-    render: () => <SingleActivityGame activityId="p-org-1" />,
   },
   {
     id: "monte-apresentacao",
@@ -322,7 +238,6 @@ const GAMES: GameDef[] = [
     description: "Coloque os blocos de uma apresentação na ordem narrativa ideal.",
     emoji: "🪄",
     color: "from-orange-500 to-red-600",
-    render: () => <SlideOrderGame />,
   },
   {
     id: "situacoes-ppt",
@@ -332,7 +247,6 @@ const GAMES: GameDef[] = [
     description: "Seminário, projeto, portfólio — qual apresentação combina com cada um.",
     emoji: "🎤",
     color: "from-orange-500 to-red-600",
-    render: () => <QuizRunner activities={activitiesFor("ppt", "todas").filter((a) => a.category === "apresentacoes")} />,
   },
   {
     id: "apresentacao-relampago",
@@ -342,7 +256,6 @@ const GAMES: GameDef[] = [
     description: "60 segundos para montar uma mini apresentação e receber sua avaliação.",
     emoji: "⚡",
     color: "from-orange-500 to-red-600",
-    render: () => <LightningPresentation />,
   },
   {
     id: "ppt-memory",
@@ -352,7 +265,6 @@ const GAMES: GameDef[] = [
     description: "Slide, transição, animação, layout, tema — encontre os pares.",
     emoji: "🧠",
     color: "from-orange-500 to-red-600",
-    render: () => <MemoryMatch pairs={PPT_MEMORY_PAIRS} app="ppt" />,
   },
   {
     id: "atalhos-ppt",
@@ -362,7 +274,6 @@ const GAMES: GameDef[] = [
     description: "Novo slide, F5, Page Down, hiperlink… os atalhos do PowerPoint no Microsoft 365.",
     emoji: "⌨️",
     color: "from-orange-500 to-red-600",
-    render: () => <QuizRunner length={10} activities={activitiesFor("ppt", "todas").filter((a) => a.category === "atalhos")} />,
   },
 
   // INFORMÁTICA BÁSICA E ESSENCIAL
@@ -377,7 +288,6 @@ const GAMES: GameDef[] = [
     description: "Uma tarefa aparece — escolha Word, Excel ou PowerPoint.",
     emoji: "🤔",
     color: "from-purple-500 to-pink-600",
-    render: () => <QuizRunner activities={activitiesFor("geral", "todas").filter((a) => a.category === "qual-programa")} />,
   },
   {
     id: "verdadeiro-falso",
@@ -387,7 +297,6 @@ const GAMES: GameDef[] = [
     description: "Afirmações rápidas sobre Word, Excel e PowerPoint.",
     emoji: "✅",
     color: "from-purple-500 to-pink-600",
-    render: () => <QuizRunner activities={activitiesFor("geral", "todas").filter((a) => a.category === "verdadeiro-falso")} />,
   },
   {
     id: "batalha-atalhos",
@@ -397,7 +306,6 @@ const GAMES: GameDef[] = [
     description: "Pressione a combinação correta no teclado antes que o tempo acabe.",
     emoji: "⌨️",
     color: "from-purple-500 to-pink-600",
-    render: () => <KeyboardBattle />,
   },
   {
     id: "60-segundos",
@@ -407,7 +315,6 @@ const GAMES: GameDef[] = [
     description: "Responda o máximo possível em 1 minuto. Combos dão pontos extras.",
     emoji: "⏱️",
     color: "from-purple-500 to-pink-600",
-    render: () => <SixtySeconds />,
   },
   {
     id: "memoria-informatica",
@@ -417,7 +324,6 @@ const GAMES: GameDef[] = [
     description: "Ícones, atalhos e conceitos de Word, Excel e PowerPoint misturados.",
     emoji: "🧠",
     color: "from-purple-500 to-pink-600",
-    render: () => <MemoryMatch pairs={MIXED_MEMORY_PAIRS} app="geral" />,
   },
   {
     id: "arrastar-soltar",
@@ -427,7 +333,6 @@ const GAMES: GameDef[] = [
     description: "Leve cada ferramenta até o aplicativo certo.",
     emoji: "🎯",
     color: "from-purple-500 to-pink-600",
-    render: () => <DragGame />,
   },
   {
     id: "memoria-icones",
@@ -437,7 +342,6 @@ const GAMES: GameDef[] = [
     description: "O clássico jogo da memória com os ícones do Office.",
     emoji: "🃏",
     color: "from-purple-500 to-pink-600",
-    render: () => <MemoryGame />,
   },
   {
     id: "quiz-relampago",
@@ -447,7 +351,6 @@ const GAMES: GameDef[] = [
     description: "10 perguntas rápidas para testar tudo que você aprendeu.",
     emoji: "⚡",
     color: "from-purple-500 to-pink-600",
-    render: () => <QuizGame />,
   },
   {
     id: "caca-atalho-multipla",
@@ -457,7 +360,6 @@ const GAMES: GameDef[] = [
     description: "Combine cada atalho de teclado com sua função.",
     emoji: "🔗",
     color: "from-purple-500 to-pink-600",
-    render: () => <ShortcutGame />,
   },
 ];
 
@@ -482,6 +384,7 @@ function isAppFilter(value: string): value is AppFilter {
 }
 
 export function Arcade() {
+  useIdlePreload(loadGames);
   const [appFilter, setAppFilter] = React.useState<AppFilter>("all");
   const [difficultyFilter, setDifficultyFilter] = React.useState<DifficultyFilter>("todas");
   const [active, setActive] = React.useState<string | null>(null);
@@ -646,7 +549,7 @@ export function Arcade() {
                       <ChevronLeft className="h-4 w-4" /> Voltar ao Arcade
                     </button>
                   </div>
-                  {activeGame.render()}
+                  <ArcadeGame id={activeGame.id} />
                 </motion.div>
               )
             )}

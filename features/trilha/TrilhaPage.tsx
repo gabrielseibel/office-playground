@@ -18,7 +18,8 @@ import { cn } from "@/lib/utils";
 import { AppParam } from "@/components/common/AppParam";
 import { MiniChallenge } from "@/components/common/MiniChallenge";
 import { useProgress } from "@/lib/progress";
-import { lessonsForApp, LESSON_TOTALS, type LessonApp } from "@/data/lessons";
+import { lessonsForApp, type LessonApp } from "@/data/lessons";
+import { LESSON_TOTALS } from "@/data/lessonTotals";
 
 const APP_META: Record<
   LessonApp,

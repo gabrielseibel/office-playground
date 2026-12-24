@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ChevronLeft,
@@ -44,7 +45,8 @@ import {
   GPT_MBR,
   MISSOES_BIOS,
 } from "@/data/cursoInfoEssencialUC2Aula2";
-import { SimInstalacao, SimParticoes } from "@/features/curso/simuladores/SimWindows";
+import { PanelSkeleton } from "@/components/common/PanelSkeleton";
+import { useIdlePreload } from "@/lib/preload";
 
 
 function embaralhar<T>(lista: T[]): T[] {
@@ -493,7 +495,13 @@ const ABAS: { id: Aba; titulo: string; formato: string; icon: React.ComponentTyp
   { id: "apoio", titulo: "Materiais de apoio", formato: "Consulta e impressão", icon: BookOpen },
 ];
 
+// Os simuladores são a maior parte do JavaScript da aula, e ela abre nas animações.
+const loadSim = () => import("@/features/curso/simuladores/SimWindows");
+const SimInstalacao = dynamic(() => loadSim().then((m) => m.SimInstalacao), { loading: PanelSkeleton });
+const SimParticoes = dynamic(() => loadSim().then((m) => m.SimParticoes), { loading: PanelSkeleton });
+
 export function InfoEssencialUC2Aula2() {
+  useIdlePreload(loadSim);
   const [aba, setAba] = React.useState<Aba>("videos");
   const [telaCheia, setTelaCheia] = React.useState(false);
   const painelRef = React.useRef<HTMLDivElement>(null);

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AchievementsPage } from "@/features/achievements/AchievementsPage";
+import { activityTotals } from "@/data/activityTotals";
 
 export const metadata: Metadata = {
   title: "Conquistas",
@@ -7,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <AchievementsPage />;
+  return <AchievementsPage totals={activityTotals()} />;
 }
