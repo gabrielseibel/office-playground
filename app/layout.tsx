@@ -54,6 +54,9 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+/** Aplica o tema antes da primeira pintura, para o modo escuro não piscar claro. */
+const THEME_SCRIPT = `try{var t=localStorage.getItem("theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}`;
+
 export default function RootLayout({
   children,
 }: {
@@ -62,6 +65,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" suppressHydrationWarning className={inter.variable}>
       <body className="font-sans antialiased">
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <ThemeProvider>
           <a
             href="#main"

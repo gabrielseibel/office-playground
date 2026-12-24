@@ -11,7 +11,7 @@ import {
   MousePointer2,
 } from "lucide-react";
 import { HeroCanvas } from "@/components/illustrations/HeroCanvas";
-import { FadeIn, ScaleIn } from "@/components/ui/template";
+import { ScaleIn } from "@/components/ui/template";
 import { Button } from "@/components/ui/button";
 
 export function Hero() {
@@ -39,14 +39,14 @@ export function Hero() {
       <HeroCanvas />
 
       <div className="relative mx-auto max-w-7xl px-6 text-center">
-        <FadeIn>
+        <div className="animate-rise">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/60 px-4 py-1.5 text-xs font-medium text-foreground/80 shadow-soft backdrop-blur-md dark:bg-white/5">
             <Sparkles className="h-3.5 w-3.5 text-blue-600" />
             Um playground digital para descobrir o Office
           </span>
-        </FadeIn>
+        </div>
 
-        <FadeIn delay={0.1}>
+        <div className="animate-rise">
           <h1 className="mx-auto mt-6 max-w-4xl text-balance text-4xl font-bold leading-tight tracking-tight md:text-6xl lg:text-7xl">
             Aprenda{" "}
             <span className="text-gradient-word">Word</span>,{" "}
@@ -54,17 +54,17 @@ export function Hero() {
             <span className="text-gradient-ppt">PowerPoint</span>{" "}
             explorando e se divertindo.
           </h1>
-        </FadeIn>
+        </div>
 
-        <FadeIn delay={0.2}>
+        <div className="animate-rise">
           <p className="mx-auto mt-6 max-w-2xl text-balance text-base text-muted-foreground md:text-lg">
             Toque, arraste, brinque. Sem login, sem cadastro, sem trilha chata —
             só laboratórios vivos, animações e desafios rápidos que ensinam
             enquanto você joga.
           </p>
-        </FadeIn>
+        </div>
 
-        <FadeIn delay={0.3}>
+        <div className="animate-rise">
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Button asChild size="lg">
               <Link href="#aplicativos">
@@ -80,9 +80,9 @@ export function Hero() {
               </Link>
             </Button>
           </div>
-        </FadeIn>
+        </div>
 
-        <FadeIn delay={0.45}>
+        <div className="animate-rise">
           <div className="mt-14 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-2">
               <span className="grid h-7 w-7 place-items-center rounded-full bg-blue-600/10 text-blue-700 dark:bg-blue-400/15 dark:text-blue-300">
@@ -109,7 +109,7 @@ export function Hero() {
               Para todas as idades
             </span>
           </div>
-        </FadeIn>
+        </div>
       </div>
 
       <ScaleIn delay={0.6}>
