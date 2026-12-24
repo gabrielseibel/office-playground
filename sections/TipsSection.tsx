@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Keyboard, Search, Filter } from "lucide-react";
 import { SHORTCUTS } from "@/lib/data";
 import { FadeIn } from "@/components/ui/template";
@@ -94,7 +94,7 @@ export function TipsSection() {
         <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {shortcuts.map((s, i) => (
             <FadeIn key={s.title} delay={i * 0.04}>
-              <motion.div
+              <m.div
                 whileHover={{ y: -4 }}
                 transition={{ type: "spring", stiffness: 240, damping: 18 }}
                 className="group relative h-full overflow-hidden rounded-2xl border border-white/20 bg-white/60 p-5 backdrop-blur-md dark:border-white/10 dark:bg-white/5"
@@ -130,7 +130,7 @@ export function TipsSection() {
                     {s.app}
                   </span>
                 )}
-              </motion.div>
+              </m.div>
             </FadeIn>
           ))}
         </div>

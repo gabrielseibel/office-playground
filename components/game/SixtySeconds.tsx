@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Timer, Trophy, RotateCcw, Flame } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { recordAnswer } from "@/lib/progress";
@@ -145,14 +145,14 @@ export function SixtySeconds() {
       </div>
 
       {comboFlash && (
-        <motion.div
+        <m.div
           initial={{ scale: 0.5, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           exit={{ opacity: 0 }}
           className="mb-3 rounded-xl bg-orange-500/15 px-3 py-2 text-center text-sm font-bold text-orange-700 dark:text-orange-300"
         >
           {comboFlash}
-        </motion.div>
+        </m.div>
       )}
 
       {current && <ActivityCard activity={current} onComplete={handleComplete} hideExplanation />}

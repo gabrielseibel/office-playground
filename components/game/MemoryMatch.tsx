@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Trophy, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { recordAnswer } from "@/lib/progress";
@@ -117,13 +117,13 @@ export function MemoryMatch({ pairs, app }: { pairs: MemoryPair[]; app: AppId })
       </div>
 
       {matchedPairs === totalPairs && (
-        <motion.div
+        <m.div
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           className="mt-6 rounded-2xl border border-emerald-400/40 bg-emerald-100/50 p-4 text-center text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300"
         >
           🎉 Parabéns! Você encontrou todos os pares em {moves} jogadas.
-        </motion.div>
+        </m.div>
       )}
     </div>
   );

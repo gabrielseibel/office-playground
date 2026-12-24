@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { m, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ACHIEVEMENT_EVENT, LEVELUP_EVENT } from "@/lib/progress";
 import { ACHIEVEMENTS } from "@/data/achievements";
 
@@ -75,7 +75,7 @@ export function AchievementListener() {
   return (
     <AnimatePresence>
       {current && (
-        <motion.div
+        <m.div
           key={current.id}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -89,7 +89,7 @@ export function AchievementListener() {
           {!prefersReducedMotion && (
             <div className="pointer-events-none absolute inset-0 overflow-hidden">
               {Array.from({ length: 24 }).map((_, i) => (
-                <motion.span
+                <m.span
                   key={i}
                   className="absolute text-2xl"
                   initial={{
@@ -110,12 +110,12 @@ export function AchievementListener() {
                   }}
                 >
                   {CONFETTI_EMOJI[i % CONFETTI_EMOJI.length]}
-                </motion.span>
+                </m.span>
               ))}
             </div>
           )}
 
-          <motion.div
+          <m.div
             initial={{ scale: 0.7, y: 30 }}
             animate={{ scale: 1, y: 0 }}
             exit={{ scale: 0.8, opacity: 0 }}
@@ -125,14 +125,14 @@ export function AchievementListener() {
             <p className="text-xs font-bold uppercase tracking-wide text-purple-600 dark:text-purple-300">
               {current.kind === "achievement" ? "Conquista desbloqueada!" : "Novo nível!"}
             </p>
-            <motion.div
+            <m.div
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ delay: 0.15, type: "spring", stiffness: 200 }}
               className="mx-auto mt-4 grid h-20 w-20 place-items-center rounded-full bg-gradient-to-br from-amber-300 via-orange-400 to-rose-500 text-4xl shadow-lg"
             >
               {current.icon}
-            </motion.div>
+            </m.div>
             <h3 id="achievement-title" className="mt-4 text-xl font-bold">
               {current.name}
             </h3>
@@ -147,8 +147,8 @@ export function AchievementListener() {
             >
               Continuar
             </button>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

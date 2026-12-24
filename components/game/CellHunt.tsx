@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { Trophy, RotateCcw, Target } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { recordAnswer } from "@/lib/progress";
@@ -143,7 +143,7 @@ export function CellHunt() {
 
       <AnimatePresence>
         {feedback !== "idle" && (
-          <motion.p
+          <m.p
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
@@ -153,7 +153,7 @@ export function CellHunt() {
             )}
           >
             {feedback === "correct" ? `✅ Isso mesmo, ${target}!` : `❌ Essa não era ${target}.`}
-          </motion.p>
+          </m.p>
         )}
       </AnimatePresence>
     </div>

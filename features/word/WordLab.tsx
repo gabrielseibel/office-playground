@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import {
   Bold,
   Italic,
@@ -87,7 +87,7 @@ function TipRotator() {
         Dica do momento
       </h3>
       <AnimatePresence initial={false}>
-        <motion.p
+        <m.p
           key={tipIndex}
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
@@ -95,7 +95,7 @@ function TipRotator() {
           className="mt-3 text-sm leading-relaxed text-muted-foreground"
         >
           {TIPS[tipIndex]}
-        </motion.p>
+        </m.p>
       </AnimatePresence>
     </div>
   );

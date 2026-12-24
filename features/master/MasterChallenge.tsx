@@ -2,12 +2,13 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { Crown, Lock, Trophy, ArrowRight, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useIdlePreload } from "@/lib/preload";
 import { useProgress } from "@/lib/progress";
 import { recordAnswer, recordMasterChallenge } from "@/lib/progress";
-import { ActivityCard, type ActivityResult } from "@/components/game/ActivityCard";
+import { ActivityCard, loadOrderList, type ActivityResult } from "@/components/game/ActivityCard";
 import { ACTIVITIES } from "@/data/activities";
 import type { AppId } from "@/types/game";
 
@@ -45,6 +46,7 @@ function levelName(overall: number) {
 }
 
 export function MasterChallenge() {
+  useIdlePreload(loadOrderList);
   const { state, mounted } = useProgress();
   const [phase, setPhase] = React.useState<"intro" | "playing" | "result">("intro");
   const [index, setIndex] = React.useState(0);
@@ -178,9 +180,9 @@ export function MasterChallenge() {
           </div>
           <div className="rounded-3xl border border-white/20 bg-white/70 p-6 shadow-soft-lg backdrop-blur-md dark:border-white/10 dark:bg-white/5 md:p-8">
             <AnimatePresence mode="wait">
-              <motion.div key={current.id} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }}>
+              <m.div key={current.id} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }}>
                 <ActivityCard activity={current} onComplete={handleComplete} />
-              </motion.div>
+              </m.div>
             </AnimatePresence>
           </div>
         </div>

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import {
   ChevronLeft,
   Gamepad2,
@@ -81,7 +81,7 @@ export function GamesHub() {
       <div className="pointer-events-none absolute -top-32 left-1/3 h-[400px] w-[400px] rounded-full bg-pink-400/20 blur-3xl" />
 
       <div className="mx-auto max-w-7xl px-4 md:px-6">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="text-center"
@@ -107,12 +107,12 @@ export function GamesHub() {
             Seis mini jogos interativos. Escolha um, brinque e descubra tudo
             sobre o Office sem perceber.
           </p>
-        </motion.div>
+        </m.div>
 
         <div className="mt-12">
           <AnimatePresence mode="wait">
             {active === "menu" && (
-              <motion.div
+              <m.div
                 key="menu"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -120,7 +120,7 @@ export function GamesHub() {
                 className="grid gap-4 md:grid-cols-2 lg:grid-cols-3"
               >
                 {GAMES.map((g, i) => (
-                  <motion.button
+                  <m.button
                     key={g.id}
                     initial={{ opacity: 0, y: 24 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -147,9 +147,9 @@ export function GamesHub() {
                     <p className="mt-1 text-sm text-muted-foreground">
                       {g.description}
                     </p>
-                  </motion.button>
+                  </m.button>
                 ))}
-              </motion.div>
+              </m.div>
             )}
 
             {active === "drag" && (
@@ -199,7 +199,7 @@ function GameShell({
   onExit: () => void;
 }) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -20 }}
@@ -215,7 +215,7 @@ function GameShell({
         </button>
       </div>
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -332,14 +332,14 @@ export function DragGame() {
       <div className="mt-6 flex items-center justify-between">
         <AnimatePresence>
           {feedback && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               className="rounded-xl bg-white/60 px-4 py-2 text-sm shadow-sm dark:bg-white/10"
             >
               {feedback}
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
         <button
@@ -461,13 +461,13 @@ export function MemoryGame() {
       </div>
 
       {matched === totalPairs && (
-        <motion.div
+        <m.div
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           className="mt-6 rounded-2xl border border-emerald-400/40 bg-emerald-100/50 p-4 text-center text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300"
         >
           🎉 Parabéns! Você completou em {moves} jogadas.
-        </motion.div>
+        </m.div>
       )}
     </div>
   );

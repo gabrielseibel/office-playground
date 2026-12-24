@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
   FileText,
   Sheet,
@@ -71,7 +71,7 @@ export function AppsSection() {
                   href={SLUGS[app.id]}
                   className="group block focus-ring rounded-3xl"
                 >
-                  <motion.div
+                  <m.div
                     whileHover={{ y: -6 }}
                     transition={{ duration: 0.3, ease: "easeOut" }}
                     className={`relative h-full overflow-hidden rounded-3xl border border-white/20 bg-white/70 p-8 backdrop-blur-md transition-all duration-500 hover:border-transparent dark:border-white/10 dark:bg-white/5 ${accent.ring}`}
@@ -83,13 +83,13 @@ export function AppsSection() {
 
                     <div className="relative">
                       <div className="flex items-start justify-between">
-                        <motion.div
+                        <m.div
                           whileHover={{ rotate: 8, scale: 1.05 }}
                           transition={{ type: "spring", stiffness: 200 }}
                           className={`grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br ${app.gradient} text-white shadow-xl`}
                         >
                           <Icon className="h-7 w-7" />
-                        </motion.div>
+                        </m.div>
                         <span
                           className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium ${accent.chip}`}
                         >
@@ -111,16 +111,16 @@ export function AppsSection() {
                         <AppMini app={app.id} />
                       </ScaleIn>
 
-                      <motion.div
+                      <m.div
                         className={`mt-8 inline-flex items-center gap-2 text-sm font-semibold ${accent.text}`}
                         initial={{ x: 0 }}
                         whileHover={{ x: 4 }}
                       >
                         Entrar no laboratório
                         <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" />
-                      </motion.div>
+                      </m.div>
                     </div>
-                  </motion.div>
+                  </m.div>
                 </Link>
               </FadeIn>
             );

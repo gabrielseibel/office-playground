@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import {
   ChevronLeft,
   ChevronRight,
@@ -170,7 +170,7 @@ function Quiz({ itens, categoria, instrucao }: { itens: ItemQuiz[]; categoria: s
         <span>{acertos} acertos</span>
       </div>
       <AnimatePresence mode="wait" initial={false}>
-        <motion.div key={pos} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
+        <m.div key={pos} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
           <div className="rounded-2xl border border-foreground/10 bg-white/50 p-5 text-lg font-semibold md:text-2xl dark:bg-white/5">{item.pergunta}</div>
           <div className={cn("mt-4 grid gap-3", item.opcoes.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : item.opcoes.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3")}>
             {item.opcoes.map((o) => {
@@ -200,12 +200,12 @@ function Quiz({ itens, categoria, instrucao }: { itens: ItemQuiz[]; categoria: s
             })}
           </div>
           {escolha && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4 rounded-2xl border border-blue-500/30 bg-blue-500/5 p-4">
+            <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4 rounded-2xl border border-blue-500/30 bg-blue-500/5 p-4">
               <p className="font-semibold">{escolha === item.certa ? "Certo." : "Não foi dessa vez."}</p>
               <p className="mt-1 text-muted-foreground">{item.explicacao}</p>
-            </motion.div>
+            </m.div>
           )}
-        </motion.div>
+        </m.div>
       </AnimatePresence>
       <div className="mt-5 flex justify-end">
         <BotaoPri onClick={proxima} disabled={!escolha}>

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import {
   ChevronLeft,
   Sparkles,
@@ -140,7 +140,7 @@ function TipRotator() {
         Próximo passo
       </h3>
       <AnimatePresence initial={false}>
-        <motion.p
+        <m.p
           key={tipIndex}
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
@@ -148,7 +148,7 @@ function TipRotator() {
           className="mt-3 text-sm leading-relaxed text-muted-foreground"
         >
           {STEPS[tipIndex]}
-        </motion.p>
+        </m.p>
       </AnimatePresence>
     </div>
   );
@@ -543,7 +543,7 @@ function Chart({
               <span className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
                 {formatNumber(v)}
               </span>
-              <motion.div
+              <m.div
                 initial={{ height: 0 }}
                 animate={{ height: `${(v / max) * 100}%` }}
                 transition={{ duration: 0.5, ease: "easeOut" }}

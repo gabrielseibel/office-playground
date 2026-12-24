@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Search, RotateCcw, Trophy, Timer } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { recordAnswer } from "@/lib/progress";
@@ -149,7 +149,7 @@ export function FormattingDetective() {
       </div>
 
       {finished ? (
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           className="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-emerald-400/40 bg-emerald-50/60 p-6 text-center dark:bg-emerald-400/10"
@@ -164,7 +164,7 @@ export function FormattingDetective() {
           >
             <RotateCcw className="h-4 w-4" /> Novo documento
           </button>
-        </motion.div>
+        </m.div>
       ) : (
         <button
           onClick={() => reset(docIndex)}

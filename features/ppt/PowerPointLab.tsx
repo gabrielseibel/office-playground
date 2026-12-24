@@ -2,7 +2,8 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import dynamic from "next/dynamic";
+import { m, AnimatePresence } from "framer-motion";
 import {
   ChevronLeft,
   Sparkles,
@@ -23,6 +24,7 @@ import {
   Plus,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useIdlePreload } from "@/lib/preload";
 import { MiniChallenge } from "@/components/common/MiniChallenge";
 import {
   OfficeTitleBar,
@@ -76,7 +78,7 @@ const TRANSITIONS = [
   { key: "bounce", label: "Bounce", from: { y: -50, opacity: 0 }, enter: { y: 0, opacity: 1 } },
 ];
 
-interface Slide {
+export interface Slide {
   id: number;
   title: string;
   text: string;
@@ -133,7 +135,7 @@ function TipRotator() {
         Dica do momento
       </h3>
       <AnimatePresence initial={false}>
-        <motion.p
+        <m.p
           key={tipIndex}
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
@@ -141,70 +143,18 @@ function TipRotator() {
           className="mt-3 text-sm leading-relaxed text-muted-foreground"
         >
           {TIPS[tipIndex]}
-        </motion.p>
+        </m.p>
       </AnimatePresence>
     </div>
   );
 }
 
-/**
- * Definido FORA do PowerPointLab de propósito: um componente criado dentro
- * do corpo de outro componente vira um "tipo novo" a cada render, então o
- * React desmontava e remontava TODAS as formas do slide a cada 5s (quando a
- * dica trocava) ou a qualquer clique no ribbon — a causa principal da tela
- * do PowerPoint travando. Como componente fixo aqui fora, ele só re-renderiza
- * de verdade, sem remontar.
- */
-function DragShape({
-  shape,
-  onDragEnd,
-  onRemove,
-}: {
-  shape: Slide["shapes"][0];
-  onDragEnd: (id: string, x: number, y: number) => void;
-  onRemove: (id: string) => void;
-}) {
-  return (
-    <motion.div
-      drag
-      dragMomentum={false}
-      dragConstraints={{ left: -300, right: 300, top: -150, bottom: 150 }}
-      onDragEnd={(_, info) => {
-        onDragEnd(
-          shape.id,
-          Math.max(0, Math.min(95, ((info.point.x + 400) / 800) * 100)),
-          Math.max(0, Math.min(95, ((info.point.y + 200) / 400) * 100))
-        );
-      }}
-      whileDrag={{ scale: 1.1, zIndex: 50 }}
-      onDoubleClick={() => onRemove(shape.id)}
-      title="Arraste para mover · duplo-clique para remover"
-      style={{ background: shape.color, opacity: 0.95 }}
-      className={cn(
-        "absolute grid h-12 w-12 cursor-grab place-items-center text-xs shadow-xl active:cursor-grabbing",
-        shape.type === "circle" ? "rounded-full" : "rounded-md"
-      )}
-    >
-      {shape.type === "tri" && (
-        <svg viewBox="0 0 24 24" className="h-7 w-7" fill="currentColor">
-          <path d="M12 2 L22 20 L2 20 Z" />
-        </svg>
-      )}
-      {shape.type === "star" && (
-        <svg viewBox="0 0 24 24" className="h-7 w-7" fill="currentColor">
-          <path d="M12 2 L14.5 9 L22 9 L16 13.5 L18.5 21 L12 16.5 L5.5 21 L8 13.5 L2 9 L9.5 9 Z" />
-        </svg>
-      )}
-      {shape.type === "hex" && (
-        <svg viewBox="0 0 24 24" className="h-7 w-7" fill="currentColor">
-          <path d="M12 2 L21 7 L21 17 L12 22 L3 17 L3 7 Z" />
-        </svg>
-      )}
-    </motion.div>
-  );
-}
+// Arrastar exige o Framer Motion completo, então fica em um arquivo à parte.
+const loadDragShape = () => import("./DragShape");
+const DragShape = dynamic(() => loadDragShape().then((mod) => mod.DragShape));
 
 export function PowerPointLab() {
+  useIdlePreload(loadDragShape);
   const [slides, setSlides] = React.useState<Slide[]>(INITIAL_SLIDES);
   const [current, setCurrent] = React.useState(0);
   const [theme, setTheme] = React.useState<ThemeKey>("sunset");
@@ -392,7 +342,7 @@ export function PowerPointLab() {
             <div className="bg-[#e9e9ec] p-4 dark:bg-black/30 sm:p-8">
               <div className="mx-auto max-w-2xl overflow-hidden rounded-sm shadow-md">
                 <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
+                  <m.div
                     key={`slide-${current}-${theme}`}
                     initial={transition.from}
                     animate={transition.enter}
@@ -500,7 +450,7 @@ export function PowerPointLab() {
                     <div className="absolute bottom-3 right-4 rounded-full bg-black/30 px-2.5 py-1 text-[10px] text-white">
                       {current + 1} / {slides.length}
                     </div>
-                  </motion.div>
+                  </m.div>
                 </AnimatePresence>
               </div>
             </div>

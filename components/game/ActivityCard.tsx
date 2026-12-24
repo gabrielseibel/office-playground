@@ -1,15 +1,21 @@
 "use client";
 
 import * as React from "react";
-import { motion, AnimatePresence, Reorder } from "framer-motion";
-import { Check, X, Keyboard, GripVertical } from "lucide-react";
+import dynamic from "next/dynamic";
+import { m, AnimatePresence } from "framer-motion";
+import { Check, X, Keyboard } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { PanelSkeleton } from "@/components/common/PanelSkeleton";
 import type { Activity } from "@/types/game";
 
 export interface ActivityResult {
   correct: boolean;
   timeMs: number;
 }
+
+/** Reordenar exige o Framer Motion completo, então só é baixado à parte. */
+export const loadOrderList = () => import("./OrderList");
+const OrderList = dynamic(() => loadOrderList().then((mod) => mod.OrderList), { loading: PanelSkeleton });
 
 interface ActivityCardProps {
   activity: Activity;
@@ -266,7 +272,7 @@ export function ActivityCard({ activity, onComplete, big, hideExplanation }: Act
       {/* Shortcut */}
       {activity.type === "shortcut" && (
         <div className="mt-6">
-          <motion.div
+          <m.div
             animate={pressedWrong ? { x: [0, -8, 8, -8, 0] } : {}}
             className={cn(
               "flex flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed p-8 text-center",
@@ -293,7 +299,7 @@ export function ActivityCard({ activity, onComplete, big, hideExplanation }: Act
                 Sem teclado por perto? Toque nas teclas
               </button>
             )}
-          </motion.div>
+          </m.div>
 
           {showVirtualKeyboard && !answered && (
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
@@ -330,26 +336,7 @@ export function ActivityCard({ activity, onComplete, big, hideExplanation }: Act
       {activity.type === "order" && (
         <div className="mt-6">
           <p className="mb-3 text-xs text-muted-foreground">Arraste os itens para reordenar.</p>
-          <Reorder.Group
-            axis="y"
-            values={order}
-            onReorder={setOrder}
-            className="space-y-2"
-          >
-            {order.map((item) => (
-              <Reorder.Item
-                key={item}
-                value={item}
-                className={cn(
-                  "flex cursor-grab items-center gap-3 rounded-xl border border-white/20 bg-white/70 p-3 shadow-sm active:cursor-grabbing dark:border-white/10 dark:bg-white/5",
-                  big && "p-4 text-lg"
-                )}
-              >
-                <GripVertical className="h-4 w-4 shrink-0 text-muted-foreground" />
-                <span className="font-medium">{item}</span>
-              </Reorder.Item>
-            ))}
-          </Reorder.Group>
+          <OrderList order={order} onReorder={setOrder} big={big} />
           {!answered && (
             <button
               onClick={checkOrder}
@@ -426,7 +413,7 @@ export function ActivityCard({ activity, onComplete, big, hideExplanation }: Act
 
       <AnimatePresence>
         {showResult && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
@@ -439,7 +426,7 @@ export function ActivityCard({ activity, onComplete, big, hideExplanation }: Act
             )}
           >
             <strong>{correct ? "✅ Muito bem!" : "❌ Quase lá!"}</strong> {activity.explanation}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

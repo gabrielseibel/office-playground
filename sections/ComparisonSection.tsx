@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { ArrowDown, Sparkles, X, Check } from "lucide-react";
 import { COMPARISONS } from "@/lib/data";
 import { FadeIn } from "@/components/ui/template";
@@ -65,7 +65,7 @@ export function ComparisonSection() {
         <FadeIn delay={0.2}>
           <div className="mx-auto mt-12 grid max-w-5xl items-stretch gap-6 lg:grid-cols-[1fr_auto_1fr]">
             <AnimatePresence mode="wait">
-              <motion.div
+              <m.div
                 key={`bad-${index}`}
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -83,7 +83,7 @@ export function ComparisonSection() {
                   {item.bad}
                 </p>
                 <MockVisual app={item.app} variant="bad" />
-              </motion.div>
+              </m.div>
             </AnimatePresence>
 
             <div className="flex items-center justify-center">
@@ -95,7 +95,7 @@ export function ComparisonSection() {
             </div>
 
             <AnimatePresence mode="wait">
-              <motion.div
+              <m.div
                 key={`good-${index}`}
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -122,7 +122,7 @@ export function ComparisonSection() {
                   {item.good}
                 </p>
                 <MockVisual app={item.app} variant="good" />
-              </motion.div>
+              </m.div>
             </AnimatePresence>
           </div>
         </FadeIn>

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 interface AnimateInProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -22,16 +22,16 @@ export function FadeIn({
   ...props
 }: AnimateInProps) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once, margin: "-80px" }}
       transition={{ duration, delay, ease: [0.22, 1, 0.36, 1] }}
       className={cn(className)}
-      {...(props as React.ComponentProps<typeof motion.div>)}
+      {...(props as React.ComponentProps<typeof m.div>)}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -46,16 +46,16 @@ export function SlideIn({
   ...props
 }: AnimateInProps & { x?: number }) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, x, y }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once, margin: "-60px" }}
       transition={{ duration, delay, ease: [0.22, 1, 0.36, 1] }}
       className={cn(className)}
-      {...(props as React.ComponentProps<typeof motion.div>)}
+      {...(props as React.ComponentProps<typeof m.div>)}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -68,15 +68,15 @@ export function ScaleIn({
   ...props
 }: AnimateInProps) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, scale: 0.92 }}
       whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once, margin: "-60px" }}
       transition={{ duration, delay, ease: [0.22, 1, 0.36, 1] }}
       className={cn(className)}
-      {...(props as React.ComponentProps<typeof motion.div>)}
+      {...(props as React.ComponentProps<typeof m.div>)}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

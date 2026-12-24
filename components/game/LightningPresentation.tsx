@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { Timer, Star, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { recordAnswer } from "@/lib/progress";
@@ -148,7 +148,7 @@ export function LightningPresentation() {
       </div>
 
       <AnimatePresence mode="wait">
-        <motion.div key={current.key} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -12 }}>
+        <m.div key={current.key} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -12 }}>
           <h3 className="text-lg font-semibold">{current.label}</h3>
           <div className="mt-4 grid gap-3">
             {current.options.map((opt) => (
@@ -161,7 +161,7 @@ export function LightningPresentation() {
               </button>
             ))}
           </div>
-        </motion.div>
+        </m.div>
       </AnimatePresence>
     </div>
   );

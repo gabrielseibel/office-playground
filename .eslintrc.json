@@ -1,1 +1,23 @@
-{ "extends": "next/core-web-vitals" }
+{
+  "extends": "next/core-web-vitals",
+  "rules": {
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "framer-motion",
+            "importNames": ["motion", "Reorder"],
+            "message": "Use `m`: `motion` e `Reorder` levam o Framer Motion completo para a página. Exceções no .eslintrc.json."
+          }
+        ]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["components/game/OrderList.tsx", "features/ppt/DragShape.tsx"],
+      "rules": { "no-restricted-imports": "off" }
+    }
+  ]
+}
