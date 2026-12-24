@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Trophy, RotateCcw, ShoppingCart, Check, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { recordAnswer } from "@/lib/progress";
@@ -177,7 +177,7 @@ export function ExcelFillGame() {
           Verificar
         </button>
       ) : (
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-400/40 bg-emerald-50/60 p-4 dark:bg-emerald-400/10"
@@ -191,7 +191,7 @@ export function ExcelFillGame() {
           >
             <RotateCcw className="h-3.5 w-3.5" /> Próxima loja
           </button>
-        </motion.div>
+        </m.div>
       )}
     </div>
   );

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
   ChevronLeft,
   ChevronRight,
@@ -401,7 +401,7 @@ function ConfiguradorDeIP() {
       </div>
       <div>
         {resultado && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             className={cn("rounded-2xl border p-4", resultado.ok ? "border-emerald-500 bg-emerald-500/10" : "border-red-500 bg-red-500/10")}
@@ -417,7 +417,7 @@ function ConfiguradorDeIP() {
                 {idx + 1 >= CENARIOS_IP.length ? "ver resultado" : "próximo"} <ChevronRight className="h-4 w-4" />
               </BotaoPri>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </div>
     </div>
@@ -583,7 +583,7 @@ function TerminalTecnico() {
           })}
         </ul>
         {tudo && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4 rounded-2xl border border-blue-500/30 bg-blue-500/5 p-4">
+          <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4 rounded-2xl border border-blue-500/30 bg-blue-500/5 p-4">
             <p className="text-sm font-semibold">{diag.pergunta}</p>
             <div className="mt-3 space-y-2">
               {diag.opcoes.map((o) => {
@@ -605,7 +605,7 @@ function TerminalTecnico() {
               })}
             </div>
             {resposta && <p className="mt-3 text-sm text-muted-foreground">{diag.explicacao}</p>}
-          </motion.div>
+          </m.div>
         )}
       </div>
     </div>

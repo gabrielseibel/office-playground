@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { Trophy, RotateCcw, Check, X, Zap } from "lucide-react";
 import { CHALLENGES } from "@/lib/data";
 import { FadeIn } from "@/components/ui/template";
@@ -72,7 +72,7 @@ export function ChallengeSection() {
         </FadeIn>
 
         <FadeIn delay={0.1}>
-          <motion.div
+          <m.div
             key={index}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -151,7 +151,7 @@ export function ChallengeSection() {
 
             <AnimatePresence>
               {card.state !== "idle" && (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
@@ -183,10 +183,10 @@ export function ChallengeSection() {
                   >
                     Próximo →
                   </button>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
-          </motion.div>
+          </m.div>
         </FadeIn>
       </div>
     </section>

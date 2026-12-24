@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import {
   Moon,
   Sun,
@@ -197,7 +197,7 @@ export function Navbar() {
               </button>
               <AnimatePresence>
                 {moreOpen && (
-                  <motion.ul
+                  <m.ul
                     initial={{ opacity: 0, y: -6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
@@ -224,7 +224,7 @@ export function Navbar() {
                         </li>
                       );
                     })}
-                  </motion.ul>
+                  </m.ul>
                 )}
               </AnimatePresence>
             </li>
@@ -253,7 +253,7 @@ export function Navbar() {
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
@@ -282,7 +282,7 @@ export function Navbar() {
                 </ul>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </header>

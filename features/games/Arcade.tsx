@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { ChevronLeft, Gamepad2, Dices } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AppParam } from "@/components/common/AppParam";
@@ -15,6 +15,8 @@ import type { AppId, Difficulty } from "@/types/game";
 // Os jogos e o banco de perguntas são o grosso do peso desta página: ficam em
 // um arquivo à parte, baixado depois que a lista já está na tela.
 const loadGames = () => import("./ArcadeGames");
+// Usado pelos jogos de ordenar, que o carregam por conta própria (ActivityCard).
+const loadOrderList = () => import("@/components/game/OrderList");
 const ArcadeGame = dynamic(() => loadGames().then((m) => m.ArcadeGame), { loading: PanelSkeleton });
 
 type AppFilter = AppId | "all";
@@ -385,6 +387,7 @@ function isAppFilter(value: string): value is AppFilter {
 
 export function Arcade() {
   useIdlePreload(loadGames);
+  useIdlePreload(loadOrderList);
   const [appFilter, setAppFilter] = React.useState<AppFilter>("all");
   const [difficultyFilter, setDifficultyFilter] = React.useState<DifficultyFilter>("todas");
   const [active, setActive] = React.useState<string | null>(null);
@@ -486,7 +489,7 @@ export function Arcade() {
         <div className="mt-10">
           <AnimatePresence mode="wait" initial={false}>
             {!active ? (
-              <motion.div
+              <m.div
                 key="grid"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -494,7 +497,7 @@ export function Arcade() {
                 className="grid gap-4 md:grid-cols-2 lg:grid-cols-3"
               >
                 {filtered.map((g, i) => (
-                  <motion.button
+                  <m.button
                     key={g.id}
                     initial={{ opacity: 0, y: 24 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -521,17 +524,17 @@ export function Arcade() {
                     </div>
                     <h3 className="mt-4 text-lg font-semibold">{g.title}</h3>
                     <p className="mt-1 text-sm text-muted-foreground">{g.description}</p>
-                  </motion.button>
+                  </m.button>
                 ))}
                 {filtered.length === 0 && (
                   <p className="col-span-full text-center text-sm text-muted-foreground">
                     Nenhum jogo nesse filtro ainda — tente outra combinação.
                   </p>
                 )}
-              </motion.div>
+              </m.div>
             ) : (
               activeGame && (
-                <motion.div
+                <m.div
                   key={activeGame.id}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -550,7 +553,7 @@ export function Arcade() {
                     </button>
                   </div>
                   <ArcadeGame id={activeGame.id} />
-                </motion.div>
+                </m.div>
               )
             )}
           </AnimatePresence>

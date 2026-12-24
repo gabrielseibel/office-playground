@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Dices, Trophy, GraduationCap, Crown, ArrowRight, Compass } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useProgress } from "@/lib/progress";
@@ -30,7 +30,7 @@ export function JourneyDashboard({ totals }: { totals: ActivityTotals }) {
 
   return (
     <section className="relative isolate mx-auto max-w-7xl px-4 pt-8 md:px-6" aria-label="Sua jornada">
-      <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="grid gap-4 lg:grid-cols-[1.1fr_1fr]">
+      <m.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="grid gap-4 lg:grid-cols-[1.1fr_1fr]">
         <XPBar />
 
         <div className="rounded-2xl border border-white/20 bg-white/60 p-5 backdrop-blur-md dark:border-white/10 dark:bg-white/5">
@@ -45,7 +45,7 @@ export function JourneyDashboard({ totals }: { totals: ActivityTotals }) {
             ▶ Continuar <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
-      </motion.div>
+      </m.div>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         {QUICK_LINKS.map((link) => (

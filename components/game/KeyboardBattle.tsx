@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { Keyboard, Trophy, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { recordAnswer } from "@/lib/progress";
@@ -124,7 +124,7 @@ export function KeyboardBattle() {
       </div>
 
       <div className="h-1.5 w-full overflow-hidden rounded-full bg-foreground/10">
-        <motion.div
+        <m.div
           className={cn("h-full rounded-full", pct > 30 ? "bg-purple-500" : "bg-rose-500")}
           animate={{ width: `${pct}%` }}
           transition={{ ease: "linear", duration: 0.1 }}
@@ -148,7 +148,7 @@ export function KeyboardBattle() {
 
       <AnimatePresence>
         {feedback !== "idle" && (
-          <motion.p
+          <m.p
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
@@ -160,7 +160,7 @@ export function KeyboardBattle() {
             {feedback === "correct"
               ? "✅ Rápido e certeiro!"
               : `❌ A combinação era ${(current.keys ?? []).join(" + ").toUpperCase()}`}
-          </motion.p>
+          </m.p>
         )}
       </AnimatePresence>
     </div>

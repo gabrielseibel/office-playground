@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { Check, X, Zap, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -103,7 +103,7 @@ export function MiniChallenge({
 
       <AnimatePresence>
         {reveal && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
@@ -116,7 +116,7 @@ export function MiniChallenge({
           >
             <strong>{correct ? "✅ Correto!" : "❌ Tente novamente"}</strong>{" "}
             {explanation}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

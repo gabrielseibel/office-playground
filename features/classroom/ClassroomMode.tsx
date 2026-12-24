@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import {
   GraduationCap,
   ChevronLeft,
@@ -218,7 +218,7 @@ export function ClassroomMode() {
           </p>
         ) : (
           <AnimatePresence mode="wait">
-            <motion.div
+            <m.div
               key={current.id}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -297,7 +297,7 @@ export function ClassroomMode() {
               </div>
 
               {revealed && (
-                <motion.p
+                <m.p
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   className={cn(
@@ -306,9 +306,9 @@ export function ClassroomMode() {
                   )}
                 >
                   🎉 {current.explanation}
-                </motion.p>
+                </m.p>
               )}
-            </motion.div>
+            </m.div>
           </AnimatePresence>
         )}
       </div>
