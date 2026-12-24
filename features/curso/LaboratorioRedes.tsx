@@ -233,7 +233,7 @@ function MontadorDeRede() {
           </p>
           {exato && (
             <p className="mt-2 text-sm text-muted-foreground">
-              Agora clique em "enviar pacote", escolha quem envia e depois quem recebe, para ver como {central.tipo === "hub" ? "o hub espalha" : "o switch entrega"} a mensagem.
+              Agora clique em &quot;enviar pacote&quot;, escolha quem envia e depois quem recebe, para ver como {central.tipo === "hub" ? "o hub espalha" : "o switch entrega"} a mensagem.
             </p>
           )}
         </div>

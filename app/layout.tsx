@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { AppChrome } from "@/components/layout/AppChrome";
+import { OfflineSupport } from "@/components/layout/OfflineSupport";
 import { MotionProvider } from "@/components/layout/MotionProvider";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { AchievementListener } from "@/components/game/AchievementListener";
@@ -79,6 +80,7 @@ export default function RootLayout({
             <AchievementListener />
           </MotionProvider>
         </ThemeProvider>
+        <OfflineSupport />
       </body>
     </html>
   );
