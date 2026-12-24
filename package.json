@@ -4,9 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/build-sw.mjs",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint --dir app --dir components --dir data --dir features --dir lib --dir scripts --dir sections --dir types"
   },
   "dependencies": {
     "next": "14.2.35",

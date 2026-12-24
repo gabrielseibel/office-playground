@@ -64,26 +64,28 @@ function SingleActivityGame({ activityId }: { activityId: string }) {
   );
 }
 
-const infoQuiz = (category: string) => () => (
-  <QuizRunner
-    length={10}
-    activities={activitiesFor("info", "todas").filter((a) => a.category === category)}
-  />
-);
+function InfoQuiz({ category }: { category: string }) {
+  return (
+    <QuizRunner
+      length={10}
+      activities={activitiesFor("info", "todas").filter((a) => a.category === category)}
+    />
+  );
+}
 
 /** Conteúdo de cada jogo. As chaves são os ids definidos em Arcade.tsx. */
 const GAMES: Record<string, () => React.ReactNode> = {
-  "info-arquivos": infoQuiz(INFO_CATEGORIES.arquivos),
-  "info-utilitarios": infoQuiz(INFO_CATEGORIES.utilitarios),
-  "info-internet": infoQuiz(INFO_CATEGORIES.internet),
-  "info-seguranca": infoQuiz(INFO_CATEGORIES.seguranca),
-  "info-hardware": infoQuiz(INFO_CATEGORIES.hardware),
-  "info-email": infoQuiz(INFO_CATEGORIES.email),
-  "info-nuvem": infoQuiz(INFO_CATEGORIES.nuvem),
-  "info-formulas": infoQuiz(INFO_CATEGORIES.planilhas),
-  "info-abnt": infoQuiz(INFO_CATEGORIES.abnt),
-  "info-ia": infoQuiz(INFO_CATEGORIES.ia),
-  "info-marketing": infoQuiz(INFO_CATEGORIES.marketing),
+  "info-arquivos": () => <InfoQuiz category={INFO_CATEGORIES.arquivos} />,
+  "info-utilitarios": () => <InfoQuiz category={INFO_CATEGORIES.utilitarios} />,
+  "info-internet": () => <InfoQuiz category={INFO_CATEGORIES.internet} />,
+  "info-seguranca": () => <InfoQuiz category={INFO_CATEGORIES.seguranca} />,
+  "info-hardware": () => <InfoQuiz category={INFO_CATEGORIES.hardware} />,
+  "info-email": () => <InfoQuiz category={INFO_CATEGORIES.email} />,
+  "info-nuvem": () => <InfoQuiz category={INFO_CATEGORIES.nuvem} />,
+  "info-formulas": () => <InfoQuiz category={INFO_CATEGORIES.planilhas} />,
+  "info-abnt": () => <InfoQuiz category={INFO_CATEGORIES.abnt} />,
+  "info-ia": () => <InfoQuiz category={INFO_CATEGORIES.ia} />,
+  "info-marketing": () => <InfoQuiz category={INFO_CATEGORIES.marketing} />,
   "info-memoria": () => <MemoryMatch pairs={INFO_MEMORY_PAIRS} app="info" />,
   "info-desafio": () => (
     <QuizRunner
