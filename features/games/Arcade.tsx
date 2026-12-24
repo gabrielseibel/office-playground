@@ -2,10 +2,10 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, Gamepad2, Dices, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { AppParam } from "@/components/common/AppParam";
 import { recordAnswer } from "@/lib/progress";
 import { XPPill } from "@/components/game/XPBar";
 import { ActivityCard, type ActivityResult } from "@/components/game/ActivityCard";
@@ -477,14 +477,12 @@ const DIFFICULTY_TABS: { id: DifficultyFilter; label: string }[] = [
   { id: "dificil", label: "🔴 Difícil" },
 ];
 
-function isAppFilter(value: string | null): value is AppFilter {
+function isAppFilter(value: string): value is AppFilter {
   return value === "word" || value === "excel" || value === "ppt" || value === "geral" || value === "info";
 }
 
 export function Arcade() {
-  const searchParams = useSearchParams();
-  const initialApp = isAppFilter(searchParams.get("app")) ? (searchParams.get("app") as AppFilter) : "all";
-  const [appFilter, setAppFilter] = React.useState<AppFilter>(initialApp);
+  const [appFilter, setAppFilter] = React.useState<AppFilter>("all");
   const [difficultyFilter, setDifficultyFilter] = React.useState<DifficultyFilter>("todas");
   const [active, setActive] = React.useState<string | null>(null);
 
@@ -504,16 +502,13 @@ export function Arcade() {
 
   return (
     <div className="relative isolate min-h-screen overflow-hidden pt-24">
+      <AppParam onApp={(app) => isAppFilter(app) && setAppFilter(app)} />
       <div className="absolute inset-0 -z-20 bg-gradient-to-br from-indigo-50/60 via-background to-pink-50/40 dark:from-indigo-950/30 dark:via-background dark:to-pink-950/10" />
       <div className="absolute inset-0 -z-10 bg-grid opacity-40" />
       <div className="pointer-events-none absolute -top-32 left-1/3 h-[400px] w-[400px] rounded-full bg-pink-400/20 blur-3xl" />
 
       <div className="mx-auto max-w-7xl px-4 md:px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center"
-        >
+        <div className="animate-rise text-center">
           <div className="flex items-center justify-center gap-3">
             <Link
               href="/#aplicativos"
@@ -537,7 +532,7 @@ export function Arcade() {
           <p className="mx-auto mt-3 max-w-2xl text-muted-foreground md:text-lg">
             {GAMES.length} minigames de Word, Excel, PowerPoint, Informática e Geral. Rápidos, divertidos e prontos para a sala de aula.
           </p>
-        </motion.div>
+        </div>
 
         {!active && (
           <>
@@ -586,7 +581,7 @@ export function Arcade() {
         )}
 
         <div className="mt-10">
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             {!active ? (
               <motion.div
                 key="grid"

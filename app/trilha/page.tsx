@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { TrilhaPage } from "@/features/trilha/TrilhaPage";
 
 export const metadata: Metadata = {
@@ -9,9 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return (
-    <Suspense fallback={null}>
-      <TrilhaPage />
-    </Suspense>
-  );
+  return <TrilhaPage />;
 }
